@@ -1,0 +1,2525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Careers at Fusion5 Technologies | Build the Future</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="icon" type="image/png" href="./assets/images/F5LOGO.jpeg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <style>
+      /* =========================================
+           1. GLOBAL VARIABLES & RESET
+        ========================================= */
+      :root {
+        --primary: #ff8c1a;
+        --primary-dark: #e67300;
+        --secondary: #3b82f6;
+        --dark: #0f172a;
+        --darker: #020617;
+        --muted: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --soft: #f1f5f9;
+        --border: #e2e8f0;
+        --container: 1200px;
+        --gradient: linear-gradient(135deg, #ff8c1a, #ff5e00);
+        --font-family: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--dark);
+        line-height: 1.65;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        max-width: var(--container) !important;
+        margin: auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+
+      /* =========================================
+           2. HEADER CSS (From Source)
+        ========================================= */
+      .header {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--dark);
+        font-family: "Outfit", sans-serif;
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        font-weight: 500;
+        color: var(--dark);
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .nav-link:hover {
+        color: var(--primary);
+        background: rgba(255, 140, 26, 0.05);
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      /* Hover only on Desktop (above 992px) */
+      @media (min-width: 993px) {
+        .nav-dropdown:hover .dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        width: 260px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s ease;
+        z-index: 1001;
+      }
+      .dropdown-item {
+        display: block;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: var(--dark);
+      }
+      .dropdown-item:hover {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      .btn-header {
+        background: var(--dark);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-left: 16px;
+      }
+      .btn-header:hover {
+        background: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 140, 26, 0.3);
+        color: white;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--dark);
+      }
+
+      /* Header Responsive */
+      @media (max-width: 1024px) {
+        .header-inner {
+          padding: 0 32px;
+        }
+      }
+
+      /* Mobile Menu Styles (Active below 992px to match tablet/mobile needs) */
+      @media (max-width: 992px) {
+        .hamburger {
+          display: block;
+        }
+        .nav {
+          display: none;
+        }
+        .nav.active {
+          display: flex;
+          position: absolute;
+          top: 65px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: white;
+          padding: 20px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          align-items: flex-start;
+          z-index: 999;
+          border-bottom: 1px solid var(--border);
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+        .nav.active .nav-link {
+          width: 100%;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--soft);
+          border-radius: 0;
+        }
+        .nav.active .nav-dropdown {
+          width: 100%;
+        }
+        /* Mobile Dropdown Logic */
+        .nav.active .dropdown-menu {
+          position: static;
+          width: 100%;
+          transform: none;
+          box-shadow: none;
+          border: none;
+          padding-left: 20px;
+          display: none; /* Hidden by default */
+          opacity: 1;
+          visibility: visible;
+          background: var(--soft);
+          margin-top: 5px;
+          margin-bottom: 5px;
+        }
+        .nav.active .dropdown-menu.show-mobile {
+          display: block;
+        }
+
+        /* Transform "Let's Talk" button to simple link */
+        .nav.active .btn-header {
+          display: block;
+          background: transparent;
+          color: var(--dark);
+          padding: 12px 0;
+          border-radius: 0;
+          margin: 0;
+          width: 100%;
+          text-align: left;
+          box-shadow: none;
+          font-weight: 500;
+          border-bottom: 1px solid var(--soft);
+          font-size: 16px;
+        }
+        .nav.active .btn-header:hover {
+          color: var(--primary);
+          background: rgba(255, 140, 26, 0.05);
+          transform: none;
+        }
+        .logo {
+          font-size: 20px;
+          gap: 8px;
+        }
+      }
+
+      /* ========================================= */
+      /* TABLET LARGE (769px - 1024px)            */
+      /* ========================================= */
+      @media (max-width: 1024px) and (min-width: 769px) {
+        .section {
+          padding: 80px 0;
+        }
+        .hero {
+          min-height: 70vh;
+          padding: 100px 0;
+        }
+        .hero-bg {
+          background-attachment: scroll;
+          background-position: center top;
+        }
+        .hero h1 {
+          font-size: 3rem;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 30px;
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process-steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* ========================================= */
+      /* TABLET SMALL & LARGE PHONES (481px - 768px)  */
+      /* ========================================= */
+      @media (max-width: 768px) and (min-width: 481px) {
+        .section {
+          padding: 60px 0;
+        }
+        .hero {
+          min-height: 60vh;
+          padding: 80px 0;
+        }
+        .hero-bg {
+          background-attachment: scroll;
+          background-position: center 30%;
+          opacity: 0.5;
+        }
+        .hero-overlay {
+          background: linear-gradient(
+            to right, 
+            rgba(2, 6, 23, 0.95) 0%, 
+            rgba(2, 6, 23, 0.7) 50%, 
+            rgba(2, 6, 23, 0.4) 100%
+          );
+        }
+        .hero h1 {
+          font-size: clamp(1.8rem, 5vw, 2.8rem);
+          margin-bottom: 16px;
+        }
+        .hero p {
+          font-size: 1rem;
+          margin-bottom: 24px;
+        }
+        .hero-actions {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .hero-actions .btn {
+          width: 100%;
+        }
+        .hero-actions a[style*="margin-left"] {
+          margin-left: 0 !important;
+          margin-top: 0;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        .stat-item h3 {
+          font-size: 2rem;
+        }
+        .stat-item p {
+          font-size: 0.9rem;
+        }
+        .section-header h2 {
+          font-size: 2rem;
+          margin-bottom: 12px;
+        }
+        .section-header p {
+          font-size: 1rem;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .benefit-card {
+          padding: 30px;
+        }
+        .value-card {
+          padding: 30px;
+        }
+        .process-steps {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        .process-steps::after {
+          display: none;
+        }
+        .step-number {
+          width: 70px;
+          height: 70px;
+          font-size: 20px;
+          margin: 0 auto 16px;
+        }
+        .process-step h4 {
+          font-size: 1.1rem;
+        }
+        .process-step p {
+          font-size: 0.9rem;
+        }
+        .job-card {
+          padding: 24px;
+        }
+        .job-tags {
+          gap: 8px;
+        }
+        .job-tag {
+          font-size: 0.75rem;
+          padding: 5px 10px;
+        }
+        .testimonial-card {
+          padding: 24px;
+        }
+        .avatar {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+        }
+        .user-info h4 {
+          font-size: 1rem;
+        }
+        .cta-content h2 {
+          font-size: clamp(1.5rem, 4vw, 2.5rem);
+        }
+        .modal-content {
+          padding: 24px;
+          max-width: 90vw;
+        }
+      }
+
+      /* ========================================= */
+      /* SMALL PHONES (390px - 480px)             */
+      /* iPhone 14 Pro Max, Samsung Galaxy S21    */
+      /* ========================================= */
+      @media (max-width: 480px) and (min-width: 390px) {
+        .container {
+          padding: 0 16px;
+        }
+        .header-inner {
+          height: 70px;
+          padding: 0 16px;
+        }
+        .logo {
+          font-size: 18px;
+          gap: 6px;
+        }
+        .section {
+          padding: 50px 0;
+        }
+        .hero {
+          min-height: 55vh;
+          padding: 60px 0;
+          background: var(--darker);
+        }
+        .hero-bg {
+          background-attachment: scroll;
+          background-position: center 40%;
+          opacity: 0.4;
+        }
+        .hero-overlay {
+          background: linear-gradient(
+            to right, 
+            rgba(2, 6, 23, 0.97) 0%, 
+            rgba(2, 6, 23, 0.85) 50%, 
+            rgba(2, 6, 23, 0.6) 100%
+          );
+        }
+        .hero-badge {
+          font-size: 0.8rem;
+          padding: 5px 12px;
+          margin-bottom: 16px;
+        }
+        .hero h1 {
+          font-size: clamp(1.5rem, 4vw, 2.4rem);
+          margin-bottom: 12px;
+        }
+        .hero p {
+          font-size: 0.95rem;
+          margin-bottom: 20px;
+        }
+        .hero-actions {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .hero-actions .btn {
+          width: 100%;
+          padding: 12px 20px;
+          font-size: 0.95rem;
+        }
+        .hero-actions a[style*="margin-left"] {
+          margin-left: 0 !important;
+          margin-top: 0;
+        }
+        .stats-section {
+          padding: 40px 0;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px;
+        }
+        .stat-item h3 {
+          font-size: 1.8rem;
+        }
+        .stat-item p {
+          font-size: 0.85rem;
+        }
+        .section-header {
+          margin: 0 auto 40px;
+        }
+        .section-header h2 {
+          font-size: 1.6rem;
+          margin-bottom: 10px;
+        }
+        .section-header p {
+          font-size: 0.95rem;
+        }
+        h1, h2, h3, h4, h5, h6 {
+          word-break: break-word;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .benefit-card {
+          padding: 24px;
+        }
+        .benefit-card h3 {
+          font-size: 1.3rem;
+        }
+        .benefit-card p {
+          font-size: 0.9rem;
+        }
+        .benefit-icon {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+          margin-bottom: 16px;
+        }
+        .value-card {
+          padding: 20px;
+        }
+        .value-card h3 {
+          font-size: 1.2rem;
+        }
+        .value-card p {
+          font-size: 0.9rem;
+        }
+        .value-icon {
+          width: 60px;
+          height: 60px;
+          font-size: 24px;
+          margin: 0 auto 16px;
+        }
+        .process-section {
+          background: var(--white);
+        }
+        .process-steps {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .process-steps::after {
+          display: none;
+        }
+        .step-number {
+          width: 60px;
+          height: 60px;
+          font-size: 18px;
+          margin: 0 auto 12px;
+        }
+        .process-step {
+          padding: 0 10px;
+        }
+        .process-step h4 {
+          font-size: 1rem;
+          margin-bottom: 8px;
+        }
+        .process-step p {
+          font-size: 0.85rem;
+        }
+        .job-card {
+          padding: 16px;
+          gap: 12px;
+        }
+        .job-department {
+          font-size: 0.75rem;
+        }
+        .job-title h3 {
+          font-size: 1.1rem;
+          margin-bottom: 8px;
+        }
+        .job-meta {
+          flex-direction: column;
+          gap: 8px;
+          font-size: 0.85rem;
+        }
+        .job-tags {
+          gap: 6px;
+        }
+        .job-tag {
+          font-size: 0.7rem;
+          padding: 4px 8px;
+        }
+        .job-card p {
+          font-size: 0.9rem;
+          margin-top: 8px;
+        }
+        .btn-apply {
+          padding: 10px;
+          font-size: 0.9rem;
+          margin-top: 12px;
+        }
+        .testimonials {
+          padding: 50px 0;
+        }
+        .testimonial-card {
+          padding: 16px;
+        }
+        .avatar {
+          width: 45px;
+          height: 45px;
+          font-size: 18px;
+        }
+        .user-info h4 {
+          font-size: 0.95rem;
+        }
+        .user-info span {
+          font-size: 0.8rem;
+        }
+        .testimonial-text {
+          font-size: 0.95rem;
+        }
+        .cta-section {
+          padding: 50px 0;
+        }
+        .cta-content h2 {
+          font-size: clamp(1.2rem, 3.5vw, 2rem);
+          margin-bottom: 16px;
+        }
+        .cta-content p {
+          font-size: 0.95rem;
+        }
+        .btn-white {
+          padding: 10px 20px;
+          font-size: 0.9rem;
+        }
+        .modal-overlay {
+          padding: 16px;
+        }
+        .modal-content {
+          padding: 20px;
+          max-width: 95vw;
+        }
+        .modal-close {
+          top: 12px;
+          right: 12px;
+          font-size: 20px;
+        }
+        .form-label {
+          font-size: 0.9rem;
+        }
+        .form-input, .form-textarea {
+          padding: 10px;
+          font-size: 1rem;
+        }
+        .file-drop {
+          padding: 20px;
+        }
+        .file-drop i {
+          font-size: 20px;
+        }
+        .file-drop p {
+          font-size: 0.85rem;
+        }
+      }
+
+      /* ========================================= */
+      /* EXTRA SMALL PHONES (320px - 389px)       */
+      /* Samsung Galaxy S22 Ultra, iPhone SE       */
+      /* ========================================= */
+      @media (max-width: 389px) {
+        .container {
+          padding: 0 12px;
+        }
+        .header-inner {
+          height: 65px;
+          padding: 0 12px;
+        }
+        .logo {
+          font-size: 16px;
+          gap: 4px;
+        }
+        .nav-link {
+          padding: 6px 12px;
+          font-size: 14px;
+        }
+        .section {
+          padding: 40px 0;
+        }
+        .hero {
+          min-height: 50vh;
+          padding: 50px 0;
+          background: var(--darker);
+        }
+        .hero-bg {
+          background-attachment: scroll;
+          background-position: center 50%;
+          opacity: 0.3;
+        }
+        .hero-overlay {
+          background: linear-gradient(
+            to right, 
+            rgba(2, 6, 23, 0.98) 0%, 
+            rgba(2, 6, 23, 0.9) 50%, 
+            rgba(2, 6, 23, 0.7) 100%
+          );
+        }
+        .hero-content {
+          max-width: 100%;
+        }
+        .hero-badge {
+          font-size: 0.7rem;
+          padding: 4px 10px;
+          margin-bottom: 12px;
+        }
+        .hero h1 {
+          font-size: clamp(1.3rem, 3.5vw, 2rem);
+          margin-bottom: 10px;
+          letter-spacing: -0.01em;
+        }
+        .hero p {
+          font-size: 0.9rem;
+          margin-bottom: 16px;
+          line-height: 1.5;
+        }
+        .hero-actions {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .hero-actions .btn {
+          width: 100%;
+          padding: 10px 16px;
+          font-size: 0.9rem;
+        }
+        .hero-actions a[style*="margin-left"] {
+          margin-left: 0 !important;
+          margin-top: 0;
+        }
+        .stats-section {
+          padding: 30px 0;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .stat-item {
+          padding: 16px;
+        }
+        .stat-item h3 {
+          font-size: 1.5rem;
+        }
+        .stat-item p {
+          font-size: 0.8rem;
+        }
+        .section-header {
+          margin: 0 auto 30px;
+        }
+        .section-header h2 {
+          font-size: 1.4rem;
+          margin-bottom: 8px;
+        }
+        .section-header p {
+          font-size: 0.9rem;
+          line-height: 1.5;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .benefit-card {
+          padding: 16px;
+        }
+        .benefit-card h3 {
+          font-size: 1.15rem;
+        }
+        .benefit-card p {
+          font-size: 0.85rem;
+          line-height: 1.5;
+        }
+        .benefit-icon {
+          width: 45px;
+          height: 45px;
+          font-size: 18px;
+          margin-bottom: 12px;
+        }
+        .value-card {
+          padding: 16px;
+        }
+        .value-card h3 {
+          font-size: 1.1rem;
+        }
+        .value-card p {
+          font-size: 0.85rem;
+          line-height: 1.5;
+        }
+        .value-icon {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+          margin: 0 auto 12px;
+        }
+        .process-steps {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .process-steps::after {
+          display: none;
+        }
+        .step-number {
+          width: 55px;
+          height: 55px;
+          font-size: 16px;
+          margin: 0 auto 10px;
+        }
+        .process-step h4 {
+          font-size: 0.95rem;
+          margin-bottom: 6px;
+        }
+        .process-step p {
+          font-size: 0.8rem;
+          line-height: 1.4;
+        }
+        .job-card {
+          padding: 12px;
+          gap: 10px;
+        }
+        .job-department {
+          font-size: 0.7rem;
+        }
+        .job-title h3 {
+          font-size: 1rem;
+          margin-bottom: 6px;
+        }
+        .job-meta {
+          flex-direction: column;
+          gap: 6px;
+          font-size: 0.8rem;
+        }
+        .job-tags {
+          gap: 4px;
+        }
+        .job-tag {
+          font-size: 0.65rem;
+          padding: 3px 6px;
+        }
+        .job-card p {
+          font-size: 0.85rem;
+          margin-top: 6px;
+          line-height: 1.4;
+        }
+        .btn-apply {
+          padding: 8px;
+          font-size: 0.85rem;
+          margin-top: 8px;
+        }
+        .testimonials {
+          padding: 40px 0;
+        }
+        .testimonial-card {
+          padding: 12px;
+        }
+        .testimonial-header {
+          gap: 10px;
+          margin-bottom: 16px;
+        }
+        .avatar {
+          width: 40px;
+          height: 40px;
+          font-size: 16px;
+          flex-shrink: 0;
+        }
+        .user-info h4 {
+          font-size: 0.9rem;
+        }
+        .user-info span {
+          font-size: 0.75rem;
+        }
+        .testimonial-text {
+          font-size: 0.9rem;
+          line-height: 1.5;
+        }
+        .cta-section {
+          padding: 40px 0;
+        }
+        .cta-content h2 {
+          font-size: clamp(1rem, 3vw, 1.8rem);
+          margin-bottom: 12px;
+        }
+        .cta-content p {
+          font-size: 0.9rem;
+          line-height: 1.5;
+        }
+        .btn-white {
+          padding: 8px 16px;
+          font-size: 0.85rem;
+          margin-top: 16px;
+        }
+        .modal-overlay {
+          padding: 12px;
+        }
+        .modal-content {
+          padding: 16px;
+          max-width: 98vw;
+        }
+        .modal-close {
+          top: 10px;
+          right: 10px;
+          font-size: 18px;
+        }
+        .section-header[style*="margin: 0 0 24px"] {
+          margin: 0 0 16px !important;
+        }
+        .section-header h3 {
+          font-size: 1.2rem;
+          margin-bottom: 4px;
+        }
+        .section-header p {
+          font-size: 0.85rem;
+        }
+        .form-label {
+          font-size: 0.85rem;
+          margin-bottom: 6px;
+        }
+        .form-input, .form-textarea {
+          padding: 8px;
+          font-size: 16px;
+        }
+        .form-group {
+          margin-bottom: 16px;
+        }
+        .file-drop {
+          padding: 16px;
+        }
+        .file-drop i {
+          font-size: 18px;
+          margin-bottom: 6px;
+        }
+        .file-drop p {
+          font-size: 0.8rem;
+        }
+        #fileName {
+          font-size: 0.75rem !important;
+        }
+      }
+
+      /* ========================================= */
+      /* LARGE PHONES (1024px and above)          */
+      /* Fallback for very large tablets          */
+      /* ========================================= */
+      @media (min-width: 1025px) {
+        .section {
+          padding: 120px 0;
+        }
+        .container {
+          padding: 0 48px;
+        }
+      }
+      /* =========================================
+           3. CAREERS PAGE CONTENT CSS
+        ========================================= */
+      h1, h2, h3, h4, h5, h6 {
+        font-family: "Outfit", sans-serif;
+        line-height: 1.2;
+        color: var(--dark);
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        background: var(--darker);
+        overflow: hidden;
+        padding: 120px 0;
+        margin-top: -1px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url("assets/images/career.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        opacity: 0.7;
+        z-index: 0;
+        will-change: background-position;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        /* Balanced gradient: Darker on the left for text clarity, lighter on the right to show the image */
+        background: linear-gradient(
+          to right, 
+          rgba(2, 6, 23, 0.9) 0%, 
+          rgba(2, 6, 23, 0.5) 50%, 
+          rgba(2, 6, 23, 0.2) 100%
+        );
+        z-index: 1;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        color: white;
+      }
+      .hero-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        background: rgba(255, 140, 26, 0.2);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+        backdrop-filter: blur(5px);
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        background: linear-gradient(to right, #fff, #cbd5e1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p {
+        font-size: 1.25rem;
+        color: #94a3b8;
+        margin-bottom: 40px;
+        max-width: 650px;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: 0.3s;
+        cursor: pointer;
+        text-align: center;
+      }
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        border: none;
+        box-shadow: 0 10px 25px rgba(255, 140, 26, 0.4);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(255, 140, 26, 0.5);
+      }
+      .btn-outline {
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+      }
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: white;
+      }
+
+      /* Stats */
+      .stats-section {
+        background: var(--white);
+        padding: 60px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        text-align: center;
+      }
+      .stat-item h3 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+      .stat-item p {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 1rem;
+      }
+
+      /* Section Common */
+      .section {
+        padding: 100px 0;
+      }
+      .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 60px;
+      }
+      .section-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+        color: var(--dark);
+      }
+      .section-header p {
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      /* Benefits */
+      .benefits {
+        background: var(--bg);
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+      .benefit-card {
+        padding: 40px;
+        background: var(--white);
+        border-radius: 20px;
+        transition: 0.3s;
+        border: 1px solid transparent;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      }
+      .benefit-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        border-color: var(--border);
+      }
+      .benefit-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 140, 26, 0.1);
+        color: var(--primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 24px;
+      }
+      .benefit-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+      .benefit-card p {
+        color: var(--muted);
+      }
+
+      /* Culture & Values */
+      .values-section {
+        background: var(--darker);
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      .values-section .section-header h2 {
+        color: white;
+      }
+      .values-section .section-header p {
+        color: #94a3b8;
+      }
+      .value-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 40px;
+        border-radius: 24px;
+        text-align: center;
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+      }
+      .value-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--primary);
+      }
+      .value-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 24px;
+        background: rgba(255, 140, 26, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: var(--primary);
+      }
+      .value-card h3 {
+        color: white;
+        margin-bottom: 12px;
+      }
+      .value-card p {
+        color: #cbd5e1;
+      }
+
+      /* Process */
+      .process-section {
+        background: var(--white);
+      }
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        position: relative;
+      }
+      .process-steps::after {
+        content: "";
+        position: absolute;
+        top: 40px;
+        left: 60px;
+        right: 60px;
+        height: 2px;
+        background: var(--soft);
+        z-index: 0;
+      }
+      .process-step {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background: var(--white);
+        border: 2px solid var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 0 auto 24px;
+        box-shadow: 0 0 0 10px var(--white);
+        transition: 0.3s;
+      }
+      .process-step:hover .step-number {
+        background: var(--primary);
+        color: white;
+      }
+      .process-step h4 {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      .process-step p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Jobs */
+      .jobs-section {
+        background: var(--white);
+      }
+      .job-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: relative;
+      }
+      .job-card:hover {
+        border-color: var(--primary);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transform: translateY(-5px);
+      }
+      .job-department {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .job-title h3 {
+        font-size: 1.25rem;
+        margin-bottom: 6px;
+      }
+      .job-meta {
+        display: flex;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        align-items: center;
+        margin-top: 4px;
+      }
+      .job-meta i {
+        color: var(--primary);
+        opacity: 0.8;
+        margin-right: 6px;
+      }
+      .job-tags {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .job-tag {
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: var(--soft);
+        color: var(--muted);
+      }
+      .btn-apply {
+        text-align: center;
+        padding: 12px;
+        background: var(--dark);
+        color: white;
+        border-radius: 12px;
+        font-weight: 600;
+        margin-top: auto;
+        transition: 0.3s;
+      }
+      .btn-apply:hover {
+        background: var(--primary);
+      }
+
+      /* Testimonials */
+      .testimonials {
+        background: var(--soft);
+        padding: 100px 0;
+      }
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+      .testimonial-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+      }
+      .testimonial-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--muted);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .user-info h4 {
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+      }
+      .user-info span {
+        font-size: 0.9rem;
+        color: var(--primary);
+      }
+      .testimonial-text {
+        font-size: 1.05rem;
+        color: var(--dark);
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      /* CTA */
+      .cta-section {
+        padding: 100px 0;
+        background: var(--gradient);
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        top: -100px;
+        left: -100px;
+      }
+      .cta-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      .cta-content h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: white;
+        margin-bottom: 24px;
+      }
+      .btn-white {
+        background: white;
+        color: var(--primary);
+        margin-top: 20px;
+      }
+      .btn-white:hover {
+        background: var(--dark);
+        color: white;
+      }
+
+      /* Animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+        padding: 20px;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 20px;
+        padding: 32px;
+        position: relative;
+        transform: translateY(20px);
+        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+      }
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: transparent;
+        border: none;
+        font-size: 24px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .modal-close:hover {
+        color: var(--primary);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+      }
+      .form-input, .form-textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: inherit;
+        transition: 0.3s;
+      }
+      .form-input:focus, .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(255, 140, 26, 0.1);
+      }
+      .file-drop {
+        border: 2px dashed var(--border);
+        padding: 30px;
+        text-align: center;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .file-drop:hover {
+        border-color: var(--primary);
+        background: var(--soft);
+      }
+      .file-drop.file-selected {
+        border-color: var(--primary);
+        background: rgba(255, 140, 26, 0.1);
+      }
+
+      /* =========================================
+           4. FOOTER CSS (From Source)
+        ========================================= */
+      .footer {
+        background: var(--darker);
+        color: white;
+        padding: 80px 0 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-family: "Outfit", sans-serif;
+        margin-top: auto;
+      }
+
+      /* Default Desktop Grid (4 Columns) */
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+
+      .footer-info p {
+        color: #94a3b8;
+        margin: 20px 0;
+        max-width: 300px;
+        line-height: 1.6;
+      }
+      .footer h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+      .footer-links a {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        font-family: "Inter", sans-serif;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: 0.3s;
+      }
+      .social-btn:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #64748b;
+        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Helper class */
+      .hide-on-mobile {
+        display: block;
+      }
+
+      /* ========================================= */
+      /* TABLET VIEW (768px to 1024px) - 2x2 Grid  */
+      /* ========================================= */
+      @media (max-width: 1024px) and (min-width: 769px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 50px 30px;
+        }
+        .hide-on-mobile {
+          display: block !important;
+        }
+      }
+
+      /* ========================================= */
+      /* MOBILE VIEW LARGE (481px - 768px)        */
+      /* ========================================= */
+      @media (max-width: 768px) and (min-width: 481px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+        .footer-links a {
+          font-size: 0.95rem;
+        }
+        .footer h4 {
+          font-size: 1rem;
+        }
+        .hide-on-mobile {
+          display: block !important;
+        }
+        .copyright {
+          font-size: 0.85rem;
+        }
+      }
+
+      /* ========================================= */
+      /* MOBILE VIEW SMALL (390px - 480px)        */
+      /* ========================================= */
+      @media (max-width: 480px) and (min-width: 390px) {
+        .footer {
+          padding: 60px 0 24px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .footer-info {
+          text-align: center;
+        }
+        .footer-info p {
+          max-width: 100%;
+          margin: 12px 0;
+          font-size: 0.9rem;
+        }
+        .footer-social {
+          justify-content: center;
+          margin-top: 16px;
+        }
+        .footer-links {
+          text-align: left;
+        }
+        .footer h4 {
+          font-size: 0.95rem;
+          margin-bottom: 16px;
+        }
+        .footer-links a {
+          font-size: 0.9rem;
+          margin-bottom: 10px;
+        }
+        .hide-on-mobile {
+          display: none !important;
+        }
+        .copyright {
+          font-size: 0.8rem;
+          padding-top: 20px;
+        }
+      }
+
+      /* ========================================= */
+      /* MOBILE VIEW EXTRA SMALL (320px - 389px)  */
+      /* ========================================= */
+      @media (max-width: 389px) {
+        .footer {
+          padding: 40px 0 16px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .footer-info {
+          text-align: left;
+        }
+        .footer-info p {
+          max-width: 100%;
+          margin: 10px 0;
+          font-size: 16px;
+          line-height: 1.5;
+        }
+        .footer-social {
+          justify-content: left;
+          gap: 12px;
+          margin-top: 12px;
+        }
+        .social-btn {
+          width: 36px;
+          height: 36px;
+          font-size: 16px;
+        }
+        .footer-links {
+          text-align: left;
+        }
+        .footer h4 {
+          font-size: 0.9rem;
+          margin-bottom: 12px;
+          font-weight: 600;
+        }
+        .footer-links a {
+          font-size: 0.85rem;
+          margin-bottom: 8px;
+        }
+        .logo {
+          font-size: 16px;
+          gap: 4px;
+        }
+        .hide-on-mobile {
+          display: none !important;
+        }
+        .copyright {
+          font-size: 0.75rem;
+          padding-top: 16px;
+          line-height: 1.5;
+        }
+      }
+    </style>
+          <style>
+            /* Extra mobile responsiveness for process-section */
+            @media (max-width: 600px) {
+              .process-section {
+                padding: 24px 0 !important;
+              }
+              .process-steps {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 18px !important;
+              }
+              .process-step {
+                text-align: center !important;
+                padding: 12px 0 !important;
+                border-radius: 12px !important;
+                background: #fff !important;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.03) !important;
+              }
+              .step-number {
+                width: 48px !important;
+                height: 48px !important;
+                font-size: 1.1rem !important;
+                margin: 0 auto 10px !important;
+              }
+              .process-step h4 {
+                font-size: 1rem !important;
+              }
+              .process-step p {
+                font-size: 0.95rem !important;
+              }
+              .process-steps::after {
+                display: none !important;
+              }
+            }
+          </style>
+      <style>
+        /* Extra mobile responsiveness for stats-section */
+        @media (max-width: 600px) {
+          .stats-section {
+            padding: 24px 0 !important;
+          }
+          .stats-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+          }
+          .stat-item {
+            text-align: center !important;
+            padding: 12px 0 !important;
+            border-radius: 12px !important;
+            background: #fff !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03) !important;
+          }
+          .stat-item h3 {
+            font-size: 1.5rem !important;
+          }
+          .stat-item p {
+            font-size: 1rem !important;
+          }
+        }
+      </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          Fusion5 <span>Technologies</span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-link" id="services-toggle"
+              >Services
+              <i
+                class="fa-solid fa-chevron-down"
+                style="font-size: 0.7em; margin-left: 4px; transition: 0.3s"
+              ></i
+            ></a>
+            <div class="dropdown-menu" id="services-menu">
+              <a href="services/ai.html" class="dropdown-item"
+                >Artificial Intelligence</a
+              >
+              <a href="services/cloud.html" class="dropdown-item"
+                >Cloud Computing</a
+              >
+              <a href="services/data-analytics.html" class="dropdown-item"
+                >Data Analytics</a
+              >
+              <a href="services/cyber-security.html" class="dropdown-item"
+                >Cyber Security</a
+              >
+            </div>
+          </div>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="careers.html" class="nav-link">Careers</a>
+          <a href="contact.html" class="btn-header">Let's Talk</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content reveal">
+        <div class="hero-badge">Join the Team</div>
+        <h1>
+          Innovate with Impact in <br />
+          India & Beyond
+        </h1>
+        <p>
+          Build the next generation of digital solutions with a team of
+          passionate innovators. At Fusion5 Technologies, your work matters, and
+          your growth is our priority.
+        </p>
+        <div class="hero-actions">
+          <a href="#positions" class="btn btn-primary">View Open Positions</a>
+          <a
+            href="#culture"
+            class="btn btn-outline"
+            style="
+              margin-left: 16px;
+              border: 1px solid rgba(255, 255, 255, 0.3);
+              color: white;
+              padding: 14px 32px;
+              border-radius: 50px;
+              font-weight: 600;
+            "
+            >Our Culture</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-section reveal">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>150+</h3>
+            <p>Team Members</p>
+          </div>
+          <div class="stat-item">
+            <h3>500+</h3>
+            <p>Projects Delivered</p>
+          </div>
+          <div class="stat-item">
+            <h3>10+</h3>
+            <p>Global Offices</p>
+          </div>
+          <div class="stat-item">
+            <h3>4.9/5</h3>
+            <p>Employee Satisfaction</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section benefits">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Why Join Fusion5 Technologies?</h2>
+          <p>
+            We believe in nurturing talent and providing an environment where
+            you can do your best work.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="benefit-card reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-rocket"></i></div>
+            <h3>Innovation First</h3>
+            <p>
+              Work on cutting-edge technologies and challenging projects that
+              define the future.
+            </p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h3>Continuous Learning</h3>
+            <p>
+              We sponsor certifications, conferences, and workshops to help you
+              grow your career.
+            </p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3>Health & Wellness</h3>
+            <p>
+              Comprehensive health insurance, gym memberships, and mental
+              wellness programs.
+            </p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>Remote Friendly</h3>
+            <p>
+              Flexible work options including remote and hybrid models to suit
+              your lifestyle.
+            </p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <h3>Competitive Pay</h3>
+            <p>
+              Marketing-leading salaries, performance bonuses, and equity
+              options.
+            </p>
+          </div>
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">
+              <i class="fa-solid fa-people-group"></i>
+            </div>
+            <h3>Inclusive Culture</h3>
+            <p>
+              A diverse and inclusive workplace where every voice is heard and
+              valued.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="culture" class="section values-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Our Core Values</h2>
+          <p>The principles that guide our decisions and shape our culture.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="value-card reveal">
+            <div class="value-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3>Innovation</h3>
+            <p>
+              We constantly push boundaries and explore new possibilities to
+              solve complex problems.
+            </p>
+          </div>
+          <div class="value-card reveal">
+            <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+            <h3>Integrity</h3>
+            <p>
+              We build trust through transparency, honesty, and accountability
+              in everything we do.
+            </p>
+          </div>
+          <div class="value-card reveal">
+            <div class="value-icon"><i class="fa-solid fa-users"></i></div>
+            <h3>Collaboration</h3>
+            <p>
+              We believe in the power of working together across teams and
+              borders to achieve greatness.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Our Hiring Process</h2>
+          <p>A simple, transparent journey to joining our team.</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-number">01</div>
+            <h4>Application</h4>
+            <p>
+              Submit your resume and portfolio. We review every application
+              carefully to find the right match.
+            </p>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">02</div>
+            <h4>Screening</h4>
+            <p>
+              A quick call with our HR team to discuss your experience, goals,
+              and our company culture.
+            </p>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">03</div>
+            <h4>Technical Round</h4>
+            <p>
+              Deep dive into your skills with a technical interview or a
+              take-home challenge relevant to the role.
+            </p>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">04</div>
+            <h4>Offer</h4>
+            <p>
+              Welcome aboard! We'll extend an offer and guide you through our
+              seamless onboarding process.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="positions" class="section jobs-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Open Positions</h2>
+          <p>Find the role that fits your unique skills and passions.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="job-card reveal">
+            <span class="job-department">Engineering</span>
+            <div class="job-title">
+              <h3>Senior Frontend Engineer</h3>
+            </div>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Bangalore</span>
+              <span><i class="fa-solid fa-briefcase"></i> 5+ Years</span>
+            </div>
+            <div class="job-tags">
+              <span class="job-tag">React</span>
+              <span class="job-tag">TypeScript</span>
+            </div>
+            <p class="text-muted" style="margin-top: 16px">
+              Lead our frontend team in building scalable web applications using
+              modern frameworks.
+            </p>
+            <a href="#" class="btn-apply">Apply Now</a>
+          </div>
+
+          <div class="job-card reveal">
+            <span class="job-department">Research</span>
+            <div class="job-title">
+              <h3>AI/ML Researcher</h3>
+            </div>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Hyderabad</span>
+              <span><i class="fa-solid fa-briefcase"></i> 3+ Years</span>
+            </div>
+            <div class="job-tags">
+              <span class="job-tag">Python</span>
+              <span class="job-tag">PyTorch</span>
+            </div>
+            <p class="text-muted" style="margin-top: 16px">
+              Develop state-of-the-art machine learning models for natural
+              language processing tasks.
+            </p>
+            <a href="#" class="btn-apply">Apply Now</a>
+          </div>
+
+          <div class="job-card reveal">
+            <span class="job-department">Cloud Infrastructure</span>
+            <div class="job-title">
+              <h3>Cloud Architect</h3>
+            </div>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Pune</span>
+              <span><i class="fa-solid fa-briefcase"></i> 7+ Years</span>
+            </div>
+            <div class="job-tags">
+              <span class="job-tag">AWS</span>
+              <span class="job-tag">Kubernetes</span>
+            </div>
+            <p class="text-muted" style="margin-top: 16px">
+              Design and implement secure, scalable cloud architectures for
+              enterprise clients.
+            </p>
+            <a href="#" class="btn-apply">Apply Now</a>
+          </div>
+
+          <div class="job-card reveal">
+            <span class="job-department">Design</span>
+            <div class="job-title">
+              <h3>Product Designer</h3>
+            </div>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Mumbai</span>
+              <span><i class="fa-solid fa-briefcase"></i> 4+ Years</span>
+            </div>
+            <div class="job-tags">
+              <span class="job-tag">Figma</span>
+              <span class="job-tag">UI/UX</span>
+            </div>
+            <p class="text-muted" style="margin-top: 16px">
+              Create intuitive and beautiful user experiences for our
+              next-generation products.
+            </p>
+            <a href="#" class="btn-apply">Apply Now</a>
+          </div>
+
+          <div class="job-card reveal">
+            <span class="job-department">Engineering</span>
+            <div class="job-title">
+              <h3>DevOps Engineer</h3>
+            </div>
+            <div class="job-meta">
+              <span><i class="fa-solid fa-location-dot"></i> Gurgaon</span>
+              <span><i class="fa-solid fa-briefcase"></i> 4+ Years</span>
+            </div>
+            <div class="job-tags">
+              <span class="job-tag">CI/CD</span>
+              <span class="job-tag">Docker</span>
+            </div>
+            <p class="text-muted" style="margin-top: 16px">
+              Automate deployment pipelines and ensure high availability of our
+              services.
+            </p>
+            <a href="#" class="btn-apply">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>What Our People Say</h2>
+          <p>
+            Hear from the people who make Fusion5 Technologies a great place to
+            work.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card reveal">
+            <div class="testimonial-header">
+              <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="user-info">
+                <h4>Priya Sharma</h4>
+                <span>Senior Developer</span>
+              </div>
+            </div>
+            <p class="testimonial-text">
+              "The culture here is incredible. I'm constantly challenged to
+              learn new things, and the support from the leadership team is
+              unmatched."
+            </p>
+          </div>
+
+          <div class="testimonial-card reveal">
+            <div class="testimonial-header">
+              <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="user-info">
+                <h4>Rahul Verma</h4>
+                <span>Data Scientist</span>
+              </div>
+            </div>
+            <p class="testimonial-text">
+              "Working at Fusion5 Technologies has given me the opportunity to
+              work on real-world AI problems that actually impact millions of
+              users."
+            </p>
+          </div>
+
+          <div class="testimonial-card reveal">
+            <div class="testimonial-header">
+              <div class="avatar">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="user-info">
+                <h4>Anjali Gupta</h4>
+                <span>Product Manager</span>
+              </div>
+            </div>
+            <p class="testimonial-text">
+              "I love the flexibility and the focus on work-life balance. It's
+              rare to find a company that truly cares about its employees'
+              well-being."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-content reveal">
+        <h2>Don't see the right role?</h2>
+        <p>
+          We are always looking for talented individuals to join our network.
+          Send us your resume.
+        </p>
+        <a href="contact.html" class="btn btn-white">Contact Us</a>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="applyModal">
+      <div class="modal-content">
+        <button class="modal-close" id="closeModal">
+          <i class="fa-solid fa-times"></i>
+        </button>
+        <div class="section-header" style="margin: 0 0 24px; text-align: left">
+          <h3 id="modalJobTitle" style="font-size: 1.5rem; margin-bottom: 8px">
+            Apply for Role
+          </h3>
+          <p style="font-size: 0.95rem; margin: 0">
+            Fill out the form below to join our team.
+          </p>
+        </div>
+
+        <form id="applicationForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-input"
+              placeholder="e.g. Alex Morgan"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              class="form-input"
+              placeholder="e.g. alex@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">LinkedIn / Portfolio URL</label>
+            <input
+              type="url"
+              class="form-input"
+              placeholder="https://linkedin.com/in/alexmorgan"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Resume / CV (Required)</label>
+            <input 
+                type="file" 
+                id="resumeUpload" 
+                style="display: none" 
+                required 
+                accept=".pdf,.doc,.docx"
+            />
+
+            <div
+              class="file-drop"
+              id="dropZone"
+              onclick="document.getElementById('resumeUpload').click()"
+            >
+              <i
+                class="fa-solid fa-cloud-arrow-up"
+                style="
+                  font-size: 24px;
+                  color: var(--primary);
+                  margin-bottom: 8px;
+                "
+              ></i>
+              <p style="font-size: 0.9rem; color: var(--muted)">
+                Click to upload PDF, DOC, or DOCX
+              </p>
+            </div>
+            <p id="fileName" style="font-size: 0.8rem; color: var(--primary); margin-top: 5px; font-weight: 500;"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Submit Application
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <a href="index.html" class="logo" style="color: white">
+              Fusion5 <span>Technologies</span>
+            </a>
+            <p>
+              Empowering enterprises with next-generation technology solutions.
+              From cloud infrastructure to cognitive computing, we build the
+              future.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Services</h4>
+            <a href="services/ai.html">Artificial Intelligence</a>
+            <a href="services/cloud.html">Cloud Solutions</a>
+            <a href="services/data-analytics.html">Data Analytics</a>
+            <a href="services/cyber-security.html">Cyber Security</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="projects.html">Projects</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact</a>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Contact Us</h4>
+            <a href="mailto:hrmanager@fusion5-tech.com">
+              <i
+                class="fa-solid fa-envelope"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              hrmanager@fusion5-tech.com
+            </a>
+            <a href="tel:+91-9603985175">
+              <i
+                class="fa-solid fa-phone"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              +91-9603985175
+            </a>
+            <p>
+              <i
+                class="fa-solid fa-location-dot"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              Madhapur, 100 ft road<br />Hyderabad, 500081
+            </p>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © 2025 Fusion5 Technologies Consulting. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    
+    <script>
+      
+      // ===================================
+      // HEADER LOGIC
+      // ===================================
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.getElementById("nav");
+      const servicesToggle = document.getElementById("services-toggle");
+      const servicesMenu = document.getElementById("services-menu");
+      const servicesIcon = servicesToggle ? servicesToggle.querySelector("i") : null;
+
+      if (hamburger && nav) {
+        hamburger.addEventListener("click", () => {
+          nav.classList.toggle("active");
+          hamburger.innerHTML = nav.classList.contains("active")
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+      }
+
+      // Mobile Dropdown Logic
+      if (servicesToggle && servicesMenu) {
+        servicesToggle.addEventListener("click", (e) => {
+          if (window.innerWidth <= 992) {
+            e.preventDefault();
+            servicesMenu.classList.toggle("show-mobile");
+            if (servicesIcon) {
+              servicesIcon.style.transform = servicesMenu.classList.contains("show-mobile") 
+                ? "rotate(180deg)" 
+                : "rotate(0deg)";
+            }
+          }
+        });
+      }
+
+      // ===================================
+      // SCROLL ANIMATION LOGIC
+      // ===================================
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 150;
+        revealElements.forEach((reveal) => {
+          const elementTop = reveal.getBoundingClientRect().top;
+          if (elementTop < windowHeight - elementVisible) {
+            reveal.classList.add("active");
+          }
+        });
+      };
+      window.addEventListener("scroll", revealOnScroll);
+      revealOnScroll(); 
+
+      // ===================================
+      // MODAL & FILE UPLOAD LOGIC (FIXED)
+      // ===================================
+      const modal = document.getElementById("applyModal");
+      const closeModal = document.getElementById("closeModal");
+      const applyButtons = document.querySelectorAll(".btn-apply");
+      const modalJobTitle = document.getElementById("modalJobTitle");
+      const fileInput = document.getElementById("resumeUpload");
+      const dropZone = document.getElementById("dropZone");
+      const fileNameDisplay = document.getElementById("fileName");
+      const form = document.getElementById("applicationForm");
+
+      // Open Modal
+      applyButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const card = btn.closest(".job-card");
+          const title = card.querySelector("h3").innerText;
+          modalJobTitle.innerText = `Apply for ${title}`;
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+          // Reset form on open
+          form.reset();
+          fileNameDisplay.textContent = "";
+          dropZone.classList.remove("file-selected");
+        });
+      });
+
+      // Close Modal Function
+      const closeScaleModal = () => {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+      };
+
+      if (closeModal) {
+        closeModal.addEventListener("click", closeScaleModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            closeScaleModal();
+          }
+        });
+      }
+
+      // File Selection Display
+      fileInput.addEventListener("change", function() {
+        if (this.files && this.files.length > 0) {
+            fileNameDisplay.textContent = `Selected: ${this.files[0].name}`;
+            dropZone.classList.add("file-selected");
+        } else {
+            fileNameDisplay.textContent = "";
+            dropZone.classList.remove("file-selected");
+        }
+      });
+
+      // Form Submission Validation (Resume Compulsory)
+      form.addEventListener("submit", function(event) {
+        event.preventDefault();
+        
+        // Manual check for file upload
+        if (fileInput.files.length === 0) {
+            alert("Please upload your resume to proceed.");
+            // Trigger animation or highlight dropzone
+            dropZone.style.borderColor = "red";
+            setTimeout(() => {
+                 dropZone.style.borderColor = "#e2e8f0"; // reset to var(--border)
+            }, 2000);
+            return; 
+        }
+
+        // If successful
+        alert('Application submitted successfully!');
+        closeScaleModal();
+      });
+      
+    </script>
+  </body>
+</html>

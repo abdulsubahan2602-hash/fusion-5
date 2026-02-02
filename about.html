@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Who We Are | Fusion5 Technologies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./assets/images/F5LOGO.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F97316",
+              "primary-hover": "#ea580c",
+              "background-light": "#F8F9FA",
+              "background-dark": "#111827",
+              "text-light": "#1F2937",
+              "text-dark": "#F3F4F6",
+              "card-light": "#FFFFFF",
+              "card-dark": "#1F2937",
+              "secondary-text": "#6B7280",
+            },
+            fontFamily: {
+              display: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "sans-serif",
+              ],
+              body: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "sans-serif",
+              ],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "float-reverse": "floatReverse 7s ease-in-out infinite",
+              "float-slow": "floatSlow 10s ease-in-out infinite",
+              "float-delayed": "float 6s ease-in-out 3s infinite",
+              levitate: "levitate 5s ease-in-out infinite",
+              "slide-up": "slideUp 0.3s ease-out forwards",
+              marquee: "marquee 40s linear infinite",
+              "marquee-reverse": "marqueeReverse 40s linear infinite",
+              "spin-slow": "spin 20s linear infinite",
+              "pulse-glow": "pulseGlow 4s infinite",
+              "card-hover": "cardHover 0.4s ease-out forwards",
+              "fade-in-up": "fadeInUp 1s ease-out forwards",
+              "gradient-xy": "gradient-xy 15s ease infinite",
+              blob: "blob 7s infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+                "50%": { transform: "translateY(-20px) rotate(1deg)" },
+              },
+              floatReverse: {
+                "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+                "50%": { transform: "translateY(20px) rotate(-1deg)" },
+              },
+              floatSlow: {
+                "0%, 100%": { transform: "translateY(0) scale(1)" },
+                "50%": { transform: "translateY(-15px) scale(1.02)" },
+              },
+              levitate: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-8px)" },
+              },
+              slideUp: {
+                "0%": { transform: "translateY(100%)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+              fadeInUp: {
+                "0%": { transform: "translateY(20px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+              marquee: {
+                "0%": { transform: "translateX(0%)" },
+                "100%": { transform: "translateX(-50%)" },
+              },
+              marqueeReverse: {
+                "0%": { transform: "translateX(-50%)" },
+                "100%": { transform: "translateX(0%)" },
+              },
+              pulseGlow: {
+                "0%, 100%": { boxShadow: "0 0 20px rgba(249, 115, 22, 0.2)" },
+                "50%": { boxShadow: "0 0 40px rgba(249, 115, 22, 0.5)" },
+              },
+              cardHover: {
+                "0%": { transform: "translateY(0) scale(1)" },
+                "100%": { transform: "translateY(-10px) scale(1.02)" },
+              },
+              "gradient-xy": {
+                "0%, 100%": {
+                  "background-size": "400% 400%",
+                  "background-position": "left center",
+                },
+                "50%": {
+                  "background-size": "200% 200%",
+                  "background-position": "right center",
+                },
+              },
+              blob: {
+                "0%": { transform: "translate(0px, 0px) scale(1)" },
+                "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                "100%": { transform: "translate(0px, 0px) scale(1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="icon" type="image/png" href="./assets/images/F5LOGO.jpeg" />
+
+    <style>
+      /* =========================================
+           1. MERGED VARIABLES & GLOBALS
+        ========================================= */
+      :root {
+        --primary: #ff8c1a;
+        --primary-dark: #e67300;
+        --secondary: #3b82f6;
+        --dark: #0f172a;
+        --darker: #020617;
+        --muted: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --soft: #f1f5f9;
+        --border: #e2e8f0;
+        --container: 1200px;
+        --font-family: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg);
+        color: var(--dark);
+        line-height: 1.65;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        width: 100%;
+        position: relative;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        max-width: var(--container) !important;
+        margin: auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+
+      /* =========================================
+           2. NEW HEADER CSS
+         ========================================= */
+      .header {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--dark);
+        font-family: "Outfit", sans-serif;
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        font-weight: 500;
+        color: var(--dark);
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .nav-link:hover {
+        color: var(--primary);
+        background: rgba(255, 140, 26, 0.05);
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      /* Hover only on Desktop (above 992px) */
+      @media (min-width: 993px) {
+        .nav-dropdown:hover .dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        width: 260px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s ease;
+        z-index: 1001;
+      }
+      .dropdown-item {
+        display: block;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: var(--dark);
+      }
+      .dropdown-item:hover {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      .btn-header {
+        background: var(--dark);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-left: 16px;
+      }
+      .btn-header:hover {
+        background: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 140, 26, 0.3);
+        color: white;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--dark);
+      }
+
+      /* Header Responsive */
+      @media (max-width: 1024px) {
+        .header-inner {
+          padding: 0 32px;
+        }
+      }
+
+      /* Mobile Menu Styles (Active below 992px to match tablet/mobile needs) */
+      @media (max-width: 992px) {
+        .hamburger {
+          display: block;
+        }
+        .nav {
+          display: none;
+        }
+        .nav.active {
+          display: flex;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: white;
+          padding: 20px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          align-items: flex-start;
+          z-index: 999;
+          border-bottom: 1px solid var(--border);
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+        .nav.active .nav-link {
+          width: 100%;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--soft);
+          border-radius: 0;
+        }
+        .nav.active .nav-dropdown {
+          width: 100%;
+        }
+        /* Mobile Dropdown Logic */
+        .nav.active .dropdown-menu {
+          position: static;
+          width: 100%;
+          transform: none;
+          box-shadow: none;
+          border: none;
+          padding-left: 20px;
+          display: none; /* Hidden by default */
+          opacity: 1;
+          visibility: visible;
+          background: var(--soft);
+          margin-top: 5px;
+          margin-bottom: 5px;
+        }
+        .nav.active .dropdown-menu.show-mobile {
+          display: block;
+        }
+
+        /* Transform "Let's Talk" button to simple link */
+        .nav.active .btn-header {
+          display: block;
+          background: transparent;
+          color: var(--dark);
+          padding: 12px 0;
+          border-radius: 0;
+          margin: 0;
+          width: 100%;
+          text-align: left;
+          box-shadow: none;
+          font-weight: 500;
+          border-bottom: 1px solid var(--soft);
+          font-size: 16px;
+        }
+        .nav.active .btn-header:hover {
+          color: var(--primary);
+          background: rgba(255, 140, 26, 0.05);
+          transform: none;
+        }
+        .logo {
+          font-size: 20px;
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 18px;
+        }
+        .container {
+          padding: 0 16px;
+        }
+      }
+      section {
+        padding: clamp(60px, 10vw, 120px) clamp(16px, 4vw, 24px);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--dark);
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+      }
+      h2 {
+        font-size: clamp(2rem, 6vw, 3.5rem);
+      }
+      h3 {
+        font-size: clamp(1.25rem, 4vw, 1.75rem);
+      }
+
+      p {
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        max-width: 720px;
+        line-height: 1.7;
+      }
+
+      /* Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 1s ease;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease-out,
+          transform 0.8s ease-out;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Hero */
+      .hero {
+        background: #000; /* Matching index.html dark theme */
+        color: var(--white);
+        padding: clamp(80px, 12vw, 140px) 24px;
+        margin-top: -1px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: clamp(30px, 5vw, 60px);
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 10vw, 4.5rem);
+        margin-bottom: 24px;
+        color: #fff;
+        line-height: 1.1;
+      }
+      .hero p {
+        color: #cbd5e1;
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        margin-bottom: 30px;
+      }
+      .hero-img {
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      /* Process (Sticky) */
+      .process-section {
+        padding: clamp(60px, 10vw, 120px) 0;
+      }
+      .sticky-wrapper {
+        display: grid;
+        grid-template-columns: 40% 60%;
+        gap: clamp(30px, 10vw, 100px);
+        position: relative;
+        align-items: start;
+        padding: 0 24px;
+      }
+      .sticky-content {
+        position: sticky;
+        top: 120px;
+        height: fit-content;
+      }
+      .section-header h2 {
+        font-size: clamp(2.5rem, 12vw, 6rem);
+        margin-bottom: 24px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .section-header p {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        color: #1a1a1a;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+      }
+      .scroll-content {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 100px;
+      }
+
+      .process-card {
+        background: #fff;
+        padding: clamp(30px, 6vw, 60px) clamp(24px, 5vw, 48px);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-bottom: 40px;
+        position: sticky;
+        top: 120px;
+        background-color: #fff;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+        z-index: 1;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .process-card:nth-child(1) {
+        top: 120px;
+        z-index: 1;
+      }
+      .process-card:nth-child(2) {
+        top: 140px;
+        z-index: 2;
+      }
+      .process-card:nth-child(3) {
+        top: 160px;
+        z-index: 3;
+      }
+      .process-card:nth-child(4) {
+        top: 180px;
+        z-index: 4;
+      }
+      .process-card:nth-child(5) {
+        top: 200px;
+        z-index: 5;
+      }
+
+      .process-card:hover {
+        background: #f8f8f8;
+        border-color: #d1d5db;
+        transform: translateY(-5px);
+        transition: 0.3s ease;
+      }
+      .process-number {
+        font-size: 16px;
+        color: var(--primary);
+        margin-bottom: 20px;
+        display: block;
+        font-weight: 700;
+      }
+      .process-card h3 {
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        margin-bottom: 16px;
+        font-weight: 700;
+        color: var(--dark);
+      }
+      .process-card p {
+        color: var(--muted);
+        font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+        line-height: 1.7;
+      }
+
+      /* Awards */
+      .awards-section {
+        padding: 60px 24px;
+        position: relative;
+      }
+      .awards-list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--border);
+      }
+      .award-item {
+        display: grid;
+        grid-template-columns: 80px 1fr 180px 40px;
+        align-items: center;
+        padding: clamp(24px, 5vw, 40px) 20px;
+        border-bottom: 1px solid var(--border);
+        transition: all 0.4s ease;
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+      }
+      .award-item:hover {
+        background-color: var(--primary);
+        color: #ffffff;
+      }
+      .award-item:hover .award-year,
+      .award-item:hover .award-category {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .award-year {
+        font-size: clamp(1rem, 2vw, 1.1rem);
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .award-title {
+        font-size: clamp(1.2rem, 3.5vw, 1.75rem);
+        font-weight: 700;
+      }
+      .award-category {
+        font-size: 16px;
+        color: var(--muted);
+        text-align: right;
+      }
+      .award-icon {
+        font-size: 20px;
+        text-align: right;
+        transition: transform 0.3s;
+      }
+      .award-item:hover .award-icon {
+        transform: translate(5px, -5px);
+      }
+      .award-preview-img {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 300px;
+        height: 400px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.8);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        z-index: 9999;
+        border-radius: 8px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+      .award-preview-img.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Team */
+      .team-section {
+        padding: 60px 24px;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .team-card {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 3/4;
+        border-radius: 12px;
+      }
+      .team-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+        background-color: #333;
+      }
+      .team-card:hover .team-image {
+        transform: scale(1.05);
+      }
+      .team-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 30px;
+        background: linear-gradient(
+          to top,
+          rgba(238, 181, 74, 0.9),
+          transparent
+        );
+        transform: translateY(20px);
+        opacity: 0;
+        transition: 0.4s;
+      }
+      .team-card:hover .team-info {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .team-name {
+        font-size: 20px;
+        margin-bottom: 5px;
+        color: #000;
+      }
+      .team-role {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Stats */
+      .stats {
+        background: var(--dark);
+        color: white;
+        padding: clamp(60px, 10vw, 100px) 0;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: clamp(20px, 5vw, 40px);
+        text-align: center;
+      }
+      .stat h2 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        color: var(--primary);
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .stat p {
+        color: #cbd5e1;
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 500;
+      }
+
+      /* Culture */
+      .culture-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(40px, 8vw, 100px);
+        align-items: center;
+        margin-bottom: clamp(60px, 10vw, 120px);
+      }
+      .culture-row img {
+        border-radius: 24px;
+        width: 100%;
+        height: auto;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      }
+
+      /* CTA */
+      .global-cta {
+        background: url("https://plus.unsplash.com/premium_photo-1672940671025-113a634f83d1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmFja2dyb3VuZCUyMGJsYWNrfGVufDB8fDB8fHww");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: clamp(60px, 12vw, 120px) 24px;
+        text-align: center;
+        color: #ffffff;
+      }
+      .global-cta h1 {
+        font-size: clamp(2rem, 8vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        color: white;
+      }
+      .global-cta p {
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        color: #cbd5e1;
+        margin: 0 auto clamp(30px, 6vw, 60px) auto;
+        max-width: 600px;
+      }
+      .cta-btn {
+        display: inline-block;
+        padding: 16px 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+      .cta-btn:hover {
+        background: #ffffff;
+        color: #0f172a;
+      }
+
+      /* =========================================
+           4. NEW FOOTER CSS
+         ========================================= */
+      .footer {
+        background: var(--darker);
+        color: white;
+        padding: 80px 0 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-family: "Outfit", sans-serif;
+        margin-top: auto;
+      }
+
+      /* Default Desktop Grid (4 Columns) */
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+
+      /* Fix to override global p styles in about.html */
+      .footer p {
+        font-size: 1rem;
+        color: inherit;
+        max-width: none;
+        line-height: 1.65;
+        margin-bottom: 0px;
+      }
+
+      .footer-info p {
+        color: #94a3b8;
+        margin: 20px 0;
+        max-width: 300px;
+        line-height: 1.6;
+      }
+      .footer h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+      .footer-links a {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        font-family: "Inter", sans-serif;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: 0.3s;
+      }
+      .social-btn:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #64748b;
+        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Helper class */
+      .hide-on-mobile {
+        display: block;
+      }
+
+      /* ========================================= */
+      /* TABLET VIEW (768px to 1024px) - 2x2 Grid  */
+      /* ========================================= */
+      @media (max-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr; /* Exactly 2 columns */
+          gap: 50px 30px; /* Row gap 50px, Column gap 30px */
+        }
+
+        /* Ensure all sections are visible in Tablet view */
+        .hide-on-mobile {
+          display: block !important;
+        }
+      }
+
+      /* ========================================= */
+      /* MOBILE VIEW (Strictly BELOW 768px)        */
+      /* ========================================= */
+      @media (max-width: 767px) {
+        .footer-grid {
+          grid-template-columns: 1fr; /* 1 Column */
+          gap: 40px;
+        }
+        /* Now hide the extra sections only on truly small screens */
+        .hide-on-mobile {
+          display: none !important;
+        }
+      }
+      /* =========================================
+           5. STRICT RESPONSIVE QUERIES
+         ========================================= */
+
+      /* 4K Desktop (≥1920px) */
+      @media (min-width: 1920px) {
+        .container {
+          max-width: 1600px;
+        }
+        section {
+          padding: 140px 0;
+        }
+        .hero {
+          padding: 180px 0;
+        }
+      }
+
+      /* Large Desktop (1440px–1919px) */
+      @media (min-width: 1440px) and (max-width: 1919px) {
+        .container {
+          max-width: 1320px;
+        }
+      }
+
+      /* Laptop (1280px–1439px) - Default Desktop Base Settings Apply */
+
+      /* Tablet Landscape (1024px–1279px) */
+      @media (max-width: 1279px) {
+        .sticky-wrapper {
+          gap: 60px;
+        }
+        .nav-link {
+          font-size: 15px;
+          padding: 8px 12px;
+        }
+      }
+
+      /* Tablet Portrait (768px–1023px) */
+      @media (max-width: 1023px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          text-align: center;
+        }
+        .hero-img {
+          order: -1;
+          max-width: 600px;
+          margin: 0 auto;
+        }
+        .sticky-wrapper {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .sticky-content {
+          position: relative;
+          top: 0 !important;
+          margin-bottom: 40px;
+          text-align: center;
+        }
+        .process-card {
+          position: relative;
+          top: 0 !important;
+          margin-bottom: 24px;
+          min-height: auto;
+        }
+        .team-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .culture-row {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+        .culture-row:nth-child(even) {
+          display: flex;
+          flex-direction: column-reverse;
+        }
+      }
+
+      /* Large Mobile (430px–767px) */
+      @media (max-width: 767px) {
+        section {
+          padding: 60px 0;
+        }
+        .hero {
+          padding: 80px 20px;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+        .award-item {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          text-align: center;
+          padding: 30px 16px;
+        }
+        .award-category,
+        .award-icon,
+        .award-year {
+          text-align: center;
+        }
+        .award-icon {
+          display: none;
+        }
+        .global-cta {
+          text-align: center;
+        }
+        .global-cta h1 br {
+          display: block;
+        }
+        .hide-on-mobile {
+          display: none;
+        }
+      }
+
+      /* Standard Mobile (375px–429px) */
+      @media (max-width: 429px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        h2 {
+          font-size: 2rem;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .container {
+          padding: 0 20px;
+        }
+        .logo {
+          font-size: 20px;
+        }
+      }
+
+      /* Small Mobile (≤374px) */
+      @media (max-width: 374px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .cta-btn {
+          padding: 12px 30px;
+          font-size: 14px;
+        }
+        .logo {
+          font-size: 18px;
+        }
+        .process-card {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          Fusion5 <span>Technologies</span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-link" id="services-toggle"
+              >Services
+              <i
+                class="fa-solid fa-chevron-down"
+                style="font-size: 0.7em; margin-left: 4px; transition: 0.3s"
+              ></i
+            ></a>
+            <div class="dropdown-menu" id="services-menu">
+              <a href="services/ai.html" class="dropdown-item"
+                >Artificial Intelligence</a
+              >
+              <a href="services/cloud.html" class="dropdown-item"
+                >Cloud Computing</a
+              >
+              <a href="services/data-analytics.html" class="dropdown-item"
+                >Data Analytics</a
+              >
+              <a href="services/cyber-security.html" class="dropdown-item"
+                >Cyber Security</a
+              >
+            </div>
+          </div>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="careers.html" class="nav-link">Careers</a>
+          <a href="contact.html" class="btn-header">Let's Talk</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="container hero-grid reveal">
+        <div>
+          <h1
+            class="font-display font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-8 leading-tight"
+          >
+            Building greater futures through
+            <span class="text-primary">innovation</span>
+          </h1>
+          <p
+            class="text-lg md:text-2xl text-gray-400 max-w-2xl leading-relaxed"
+          >
+            We are a global organization driven by purpose, guided by values,
+            and committed to creating long-term value for businesses, people,
+            and communities.
+          </p>
+        </div>
+        <div class="hero-img">
+          <img
+            loading="lazy"
+            decoding="async"
+            alt="Team collaborating around a table"
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section py-12 md:py-20 lg:py-28">
+      <div class="container sticky-wrapper">
+        <div class="sticky-content">
+          <div class="section-header fade-up">
+            <p
+              class="text-primary font-bold tracking-[0.2em] text-sm uppercase block mb-4"
+            >
+              How We Work
+            </p>
+            <h2
+              class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-text-light dark:text-text-dark mb-6"
+            >
+              Our design thinking process
+            </h2>
+          </div>
+        </div>
+
+        <div class="scroll-content">
+          <div class="process-card fade-up">
+            <span class="process-number">01</span>
+            <h3
+              class="text-2xl font-bold text-text-light dark:text-text-dark mb-4"
+            >
+              Who We Are
+            </h3>
+            <p
+              class="text-secondary-text dark:text-gray-400 text-base leading-relaxed"
+            >
+              We are a technology-driven service startup focused on helping
+              businesses modernize, scale, and innovate. By combining strategic
+              thinking, engineering excellence, and domain expertise, we deliver
+              solutions that solve real-world business challenges and create
+              measurable impact.
+            </p>
+          </div>
+
+          <div class="process-card fade-up">
+            <span class="process-number">02</span>
+            <h3
+              class="text-2xl font-bold text-text-light dark:text-text-dark mb-4"
+            >
+              Our Mission
+            </h3>
+            <p
+              class="text-secondary-text dark:text-gray-400 text-base leading-relaxed"
+            >
+              Our mission is to empower organizations with reliable, secure, and
+              future-ready digital solutions. We strive to become a long-term
+              technology partner by aligning our services with our clients’
+              goals, growth plans, and evolving market needs.
+            </p>
+          </div>
+
+          <div class="process-card fade-up">
+            <span class="process-number">03</span>
+            <h3
+              class="text-2xl font-bold text-text-light dark:text-text-dark mb-4"
+            >
+              What We Do
+            </h3>
+            <p
+              class="text-secondary-text dark:text-gray-400 text-base leading-relaxed"
+            >
+              We deliver end-to-end services across digital transformation,
+              software development, cloud solutions, and IT consulting. From
+              strategy and design to implementation and support, our teams
+              ensure quality, scalability, and performance at every stage.
+            </p>
+          </div>
+
+          <div class="process-card fade-up">
+            <span class="process-number">04</span>
+            <h3
+              class="text-2xl font-bold text-text-light dark:text-text-dark mb-4"
+            >
+              How We Work
+            </h3>
+            <p
+              class="text-secondary-text dark:text-gray-400 text-base leading-relaxed"
+            >
+              Our approach is collaborative, transparent, and outcome-focused.
+              We work closely with stakeholders, adopt agile methodologies, and
+              continuously refine solutions based on data, feedback, and
+              evolving business priorities.
+            </p>
+          </div>
+
+          <div class="process-card fade-up">
+            <span class="process-number">05</span>
+            <h3
+              class="text-2xl font-bold text-text-light dark:text-text-dark mb-4"
+            >
+              Our Values
+            </h3>
+            <p
+              class="text-secondary-text dark:text-gray-400 text-base leading-relaxed"
+            >
+              Integrity, accountability, and excellence define our culture. We
+              take ownership of our work, act responsibly toward society and the
+              environment, and remain committed to building trust through
+              consistent delivery and ethical practices.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="awards-section py-12 md:py-20 lg:py-28">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2
+            class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-text-light dark:text-text-dark mb-6"
+          >
+            Awards & Recognitions
+          </h2>
+          <p
+            class="text-base md:text-xl text-secondary-text dark:text-gray-400 max-w-4xl leading-relaxed"
+          >
+            Celebrating our journey of digital excellence and innovation.
+          </p>
+        </div>
+
+        <div class="awards-list">
+          <div
+            class="award-item"
+            data-img="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop"
+          >
+            <div class="award-year">2024</div>
+            <div class="award-title">Top Rated IT Startup</div>
+            <div class="award-category">Business Growth</div>
+            <div class="award-icon">↗</div>
+          </div>
+
+          <div
+            class="award-item"
+            data-img="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
+          >
+            <div class="award-year">2024</div>
+            <div class="award-title">Best Web Design Agency</div>
+            <div class="award-category">Creative Arts</div>
+            <div class="award-icon">↗</div>
+          </div>
+
+          <div
+            class="award-item"
+            data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop"
+          >
+            <div class="award-year">2023</div>
+            <div class="award-title">Freelance Excellence Award</div>
+            <div class="award-category">Service Quality</div>
+            <div class="award-icon">↗</div>
+          </div>
+
+          <div
+            class="award-item"
+            data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+          >
+            <div class="award-year">2023</div>
+            <div class="award-title">Innovative Tech Solution</div>
+            <div class="award-category">Development</div>
+            <div class="award-icon">↗</div>
+          </div>
+
+          <div
+            class="award-item"
+            data-img="https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=2070&auto=format&fit=crop"
+          >
+            <div class="award-year">2022</div>
+            <div class="award-title">Community Impact Honors</div>
+            <div class="award-category">Social Responsibility</div>
+            <div class="award-icon">↗</div>
+          </div>
+        </div>
+      </div>
+      <div class="award-preview-img"></div>
+    </section>
+
+    <section class="team-section py-12 md:py-20 lg:py-28">
+      <div class="container">
+        <div class="section-header fade-up">
+          <h2
+            class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-text-light dark:text-text-dark mb-6"
+          >
+            Meet our team
+          </h2>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60"
+              alt="Team Member"
+              class="team-image"
+            />
+            <div class="team-info">
+              <h3 class="team-name font-bold text-xl">Andrew Smith</h3>
+              <span class="team-role text-white/80">Creative Director</span>
+            </div>
+          </div>
+          <div class="team-card fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=60"
+              alt="Team Member"
+              class="team-image"
+            />
+            <div class="team-info">
+              <h3 class="team-name font-bold text-xl">Sophia Williams</h3>
+              <span class="team-role text-white/80">Lead Designer</span>
+            </div>
+          </div>
+          <div class="team-card fade-up">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=60"
+              alt="Team Member"
+              class="team-image"
+            />
+            <div class="team-info">
+              <h3 class="team-name font-bold text-xl">James Carter</h3>
+              <span class="team-role text-white/80">Senior Developer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats py-12 md:py-20 lg:py-28">
+      <div class="container reveal text-center">
+        <h2
+          class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-12"
+        >
+          Global impact
+        </h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <h2 class="stat-number" data-target="150">0</h2>
+            <p>Countries</p>
+          </div>
+          <div class="stat">
+            <h2 class="stat-number" data-target="500">0</h2>
+            <p>Professionals (k)</p>
+          </div>
+          <div class="stat">
+            <h2 class="stat-number" data-target="30">0</h2>
+            <p>Years of trust</p>
+          </div>
+          <div class="stat">
+            <h2 class="stat-number" data-target="1000">0</h2>
+            <p>Clients worldwide</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 md:py-20 lg:py-28 bg-white dark:bg-background-dark">
+      <div class="container">
+        <div class="culture-row reveal">
+          <img
+            loading="lazy"
+            decoding="async"
+            alt="Culture image showing collaboration"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+          />
+          <div>
+            <h2
+              class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-text-light dark:text-text-dark mb-6"
+            >
+              Driven by purpose
+            </h2>
+            <p
+              class="text-base md:text-xl text-secondary-text dark:text-gray-400 mb-6 leading-relaxed"
+            >
+              We believe technology should create meaningful change. Our purpose
+              goes beyond delivering solutions — it is about enabling progress
+              for businesses, empowering people, and contributing positively to
+              society. Every initiative we undertake is guided by long-term
+              thinking, responsibility, and sustainable impact.
+            </p>
+            <p
+              class="text-base md:text-xl text-secondary-text dark:text-gray-400 leading-relaxed"
+            >
+              By combining deep domain expertise with innovation, we help
+              organizations navigate complexity, adapt to change, and build
+              resilient futures in an increasingly connected world.
+            </p>
+          </div>
+        </div>
+
+        <div class="culture-row reveal">
+          <div>
+            <h2
+              class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-text-light dark:text-text-dark mb-6"
+            >
+              Built on trust
+            </h2>
+            <p
+              class="text-base md:text-xl text-secondary-text dark:text-gray-400 mb-6 leading-relaxed"
+            >
+              Trust is the cornerstone of our relationships. We earn it through
+              consistency, transparency, and a relentless focus on delivering
+              value. Our clients rely on us as long-term partners, not just
+              service providers.
+            </p>
+            <p
+              class="text-base md:text-xl text-secondary-text dark:text-gray-400 leading-relaxed"
+            >
+              Through strong governance, ethical practices, and collaborative
+              engagement, we build enduring partnerships that span industries,
+              geographies, and generations.
+            </p>
+          </div>
+          <img
+            loading="lazy"
+            decoding="async"
+            src="https://images.unsplash.com/photo-1559136555-9303baea8ebd"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="global-cta">
+      <div class="cta-inner reveal">
+        <h1
+          class="font-display font-bold text-5xl md:text-6xl lg:text-8xl text-white mb-8 tracking-tight"
+        >
+          Together beyond<br />borders
+        </h1>
+        <p
+          class="text-lg md:text-2xl text-gray-400 max-w-2xl mx-auto mb-16 leading-relaxed"
+        >
+          Empowering global connections.
+        </p>
+        <a
+          href="contact.html"
+          class="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-primary py-6 px-12 font-bold text-white transition-all duration-300 hover:bg-primary-hover hover:scale-105 hover:shadow-2xl"
+          >Connect with us</a
+        >
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <a href="index.html" class="logo" style="color: white">
+              Fusion5 <span>Technologies</span>
+            </a>
+            <p>
+              Empowering enterprises with next-generation technology solutions.
+              From cloud infrastructure to cognitive computing, we build the
+              future.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Services</h4>
+            <a href="services/ai.html">Artificial Intelligence</a>
+            <a href="services/cloud.html">Cloud Solutions</a>
+            <a href="services/data-analytics.html">Data Analytics</a>
+            <a href="services/cyber-security.html">Cyber Security</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="projects.html">Projects</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact</a>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Contact Us</h4>
+            <a href="mailto:hrmanager@fusion5-tech.com">
+              <i
+                class="fa-solid fa-envelope"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              hrmanager@fusion5-tech.com
+            </a>
+            <a href="tel:+91-9603985175">
+              <i
+                class="fa-solid fa-phone"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              +91-9603985175
+            </a>
+            <p>
+              <i
+                class="fa-solid fa-location-dot"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              Madhapur, 100 ft road<br />Hyderabad, 500081
+            </p>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © 2025 Fusion5 Technologies Consulting. All rights reserved.
+        </div>
+      </div>
+    </footer>
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.getElementById("nav");
+
+      const servicesToggle = document.getElementById("services-toggle");
+      const servicesMenu = document.getElementById("services-menu");
+      const servicesIcon = servicesToggle
+        ? servicesToggle.querySelector("i")
+        : null;
+
+      if (hamburger && nav) {
+        hamburger.addEventListener("click", () => {
+          nav.classList.toggle("active");
+          hamburger.innerHTML = nav.classList.contains("active")
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+      }
+
+      // Dropdown toggle logic for Mobile/Tablet Menu
+      if (servicesToggle && servicesMenu) {
+        servicesToggle.addEventListener("click", (e) => {
+          // Check if the hamburger menu is visible/active (screen width <= 992px)
+          if (window.innerWidth <= 992) {
+            e.preventDefault();
+            servicesMenu.classList.toggle("show-mobile");
+
+            if (servicesIcon) {
+              if (servicesMenu.classList.contains("show-mobile")) {
+                servicesIcon.style.transform = "rotate(180deg)";
+              } else {
+                servicesIcon.style.transform = "rotate(0deg)";
+              }
+            }
+          }
+        });
+      }
+
+      // ===================================
+      // 2. EXISTING ANIMATION LOGIC (Preserved)
+      // ===================================
+      const reveals = document.querySelectorAll(".reveal");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+
+      const counters = document.querySelectorAll(".stat-number");
+
+      counters.forEach((counter) => {
+        counter.innerText = "0";
+
+        const updateCounter = () => {
+          const target = +counter.getAttribute("data-target");
+          const c = +counter.innerText;
+
+          const increment = target / 200;
+
+          if (c < target) {
+            counter.innerText = `${Math.ceil(c + increment)}`;
+            setTimeout(updateCounter, 20);
+          } else {
+            counter.innerText = target;
+          }
+        };
+
+        const observer = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                updateCounter();
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.5 },
+        );
+
+        observer.observe(counter);
+      });
+
+      // Fade Up Animation
+      const fadeElements = document.querySelectorAll(".fade-up");
+
+      const fadeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      fadeElements.forEach((el) => fadeObserver.observe(el));
+
+      // Awards Cursor Image
+      const awardItems = document.querySelectorAll(".award-item");
+      const previewImg = document.querySelector(".award-preview-img");
+
+      if (awardItems.length > 0 && previewImg) {
+        awardItems.forEach((item) => {
+          item.addEventListener("mouseenter", function () {
+            // Only show on non-touch devices
+            if (window.innerWidth > 768) {
+              const imgUrl = this.getAttribute("data-img");
+              previewImg.style.backgroundImage = `url(${imgUrl})`;
+              previewImg.classList.add("active");
+            }
+          });
+
+          item.addEventListener("mouseleave", function () {
+            previewImg.classList.remove("active");
+          });
+
+          item.addEventListener("mousemove", function (e) {
+            const x = e.clientX + 20;
+            const y = e.clientY + 20;
+
+            previewImg.style.left = `${x}px`;
+            previewImg.style.top = `${y}px`;
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/assets/images/F5LOGO.jpeg" />
+    <title>Contact Us | Fusion5 Technologies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <style>
+      :root {
+        --primary: #ff8c1a;
+        --primary-dark: #e67300;
+        --secondary: #3b82f6;
+        --dark: #0f172a;
+        --darker: #020617;
+        --muted: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --soft: #f1f5f9;
+        --border: #e2e8f0;
+        --container: 1200px;
+        --font-family: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-family); /* Adjusted to use root variable */
+        background: var(--bg);
+        color: var(--dark);
+        line-height: 1.65;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        max-width: var(--container) !important;
+        margin: auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+    </style>
+
+    <style>
+      .header {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--dark);
+        font-family: "Outfit", sans-serif;
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        font-weight: 500;
+        color: var(--dark);
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .nav-link:hover {
+        color: var(--primary);
+        background: rgba(255, 140, 26, 0.05);
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      /* Hover only on Desktop (above 992px) */
+      @media (min-width: 993px) {
+        .nav-dropdown:hover .dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        width: 260px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s ease;
+        z-index: 1001;
+      }
+      .dropdown-item {
+        display: block;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: var(--dark);
+      }
+      .dropdown-item:hover {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      .btn-header {
+        background: var(--dark);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-left: 16px;
+      }
+      .btn-header:hover {
+        background: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 140, 26, 0.3);
+        color: white;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--dark);
+      }
+
+      /* Header Responsive */
+      @media (max-width: 1024px) {
+        .header-inner {
+          padding: 0 32px;
+        }
+      }
+
+      /* Mobile Menu Styles (Active below 992px to match tablet/mobile needs) */
+      @media (max-width: 992px) {
+        .hamburger {
+          display: block;
+        }
+        .nav {
+          display: none;
+        }
+        .nav.active {
+          display: flex;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: white;
+          padding: 20px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          align-items: flex-start;
+          z-index: 999;
+          border-bottom: 1px solid var(--border);
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+        .nav.active .nav-link {
+          width: 100%;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--soft);
+          border-radius: 0;
+        }
+        .nav.active .nav-dropdown {
+          width: 100%;
+        }
+        /* Mobile Dropdown Logic */
+        .nav.active .dropdown-menu {
+          position: static;
+          width: 100%;
+          transform: none;
+          box-shadow: none;
+          border: none;
+          padding-left: 20px;
+          display: none; /* Hidden by default */
+          opacity: 1;
+          visibility: visible;
+          background: var(--soft);
+          margin-top: 5px;
+          margin-bottom: 5px;
+        }
+        .nav.active .dropdown-menu.show-mobile {
+          display: block;
+        }
+
+        /* Transform "Let's Talk" button to simple link */
+        .nav.active .btn-header {
+          display: block;
+          background: transparent;
+          color: var(--dark);
+          padding: 12px 0;
+          border-radius: 0;
+          margin: 0;
+          width: 100%;
+          text-align: left;
+          box-shadow: none;
+          font-weight: 500;
+          border-bottom: 1px solid var(--soft);
+          font-size: 16px;
+        }
+        .nav.active .btn-header:hover {
+          color: var(--primary);
+          background: rgba(255, 140, 26, 0.05);
+          transform: none;
+        }
+        .logo {
+          font-size: 20px;
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 18px;
+        }
+        .container {
+          padding: 0 16px;
+        }
+      }
+    </style>
+
+    <style>
+      .footer {
+        background: var(--darker);
+        color: white;
+        padding: 80px 0 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-family: "Outfit", sans-serif;
+        margin-top: auto;
+      }
+
+      /* Default Desktop Grid (4 Columns) */
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+
+      .footer-info p {
+        color: #94a3b8;
+        margin: 20px 0;
+        max-width: 300px;
+        line-height: 1.6;
+      }
+      .footer h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+      .footer-links a {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        font-family: var(--font-family); /* Adjusted to use root variable */
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: 0.3s;
+      }
+      .social-btn:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #64748b;
+        font-size: 0.9rem;
+        font-family: var(--font-family); /* Adjusted to use root variable */
+      }
+
+      /* Helper class */
+      .hide-on-mobile {
+        display: block;
+      }
+
+      /* ========================================= */
+      /* TABLET VIEW (768px to 1024px) - 2x2 Grid  */
+      /* ========================================= */
+      @media (max-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr; /* Exactly 2 columns */
+          gap: 50px 30px; /* Row gap 50px, Column gap 30px */
+        }
+
+        /* Ensure all sections are visible in Tablet view */
+        .hide-on-mobile {
+          display: block !important;
+        }
+      }
+
+      /* ========================================= */
+      /* MOBILE VIEW (Strictly BELOW 768px)        */
+      /* ========================================= */
+      @media (max-width: 767px) {
+        .footer-grid {
+          grid-template-columns: 1fr; /* 1 Column */
+          gap: 40px;
+        }
+        /* Now hide the extra sections only on truly small screens */
+        .hide-on-mobile {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <style>
+      main {
+        padding: 90px 0;
+        padding-bottom: 150px;
+      }
+
+      .contact-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .contact-header h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 42px;
+        margin-bottom: 12px;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .contact-header p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 700px;
+        margin: auto;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .contact-left-content img {
+        width: 100%;
+        border-radius: 18px;
+        margin-bottom: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        object-fit: cover;
+        height: 300px;
+      }
+
+      .contact-left-content h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        margin-bottom: 16px;
+        color: var(--dark);
+      }
+
+      .contact-left-content p {
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .info-list-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .info-list-item i {
+        color: var(--primary);
+        margin-right: 12px;
+        margin-top: 5px;
+      }
+
+      .contact-form {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+        width: 100%;
+      }
+
+      .contact-form input,
+      .contact-form textarea,
+      .contact-form select {
+        width: 100%;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        font-size: 15px;
+        font-family: inherit;
+        background-color: #fff;
+      }
+
+      .phone-input-group {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        width: 100%;
+      }
+
+      .phone-input-group select {
+        width: 130px;
+        flex-shrink: 0;
+        margin-bottom: 0 !important;
+        text-overflow: ellipsis;
+      }
+
+      .phone-input-group input {
+        flex-grow: 1;
+        margin-bottom: 0 !important;
+        width: 100%;
+      }
+
+      .btn-primary-form {
+        background: var(--primary);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn-primary-form:hover {
+        background: var(--primary-dark);
+      }
+
+      /* DEPARTMENTS SECTION */
+      .dept-section {
+        margin: 100px 0;
+        background: transparent;
+        color: var(--dark);
+      }
+
+      .dept-header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .dept-header h2 {
+        font-family: "Outfit", sans-serif;
+        color: var(--dark);
+        font-size: 36px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      .dept-header p {
+        color: var(--muted);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .dept-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .dept-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        padding: 40px 24px;
+        border-radius: 16px;
+        transition: all 0.4s ease;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 280px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+      }
+
+      .dept-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 4px;
+        background: var(--primary);
+        transition: 0.4s ease;
+      }
+
+      .dept-card:hover {
+        background: var(--white);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+      }
+
+      .dept-card:hover::after {
+        width: 100%;
+      }
+
+      .dept-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 140, 26, 0.1);
+        color: var(--primary);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 24px;
+        transition: 0.4s;
+      }
+
+      .dept-card:hover .dept-icon {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .dept-content h4 {
+        color: var(--dark);
+        font-size: 20px;
+        margin-bottom: 12px;
+        font-weight: 600;
+        font-family: "Outfit", sans-serif;
+      }
+
+      .dept-content p {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+
+      .dept-link {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+      }
+
+      .dept-link i {
+        transition: 0.3s;
+      }
+
+      .dept-card:hover .dept-link i {
+        transform: translateX(5px);
+      }
+
+      /* ANIMATIONS */
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8) translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .pop-animate {
+        opacity: 0;
+      }
+
+      .pop-animate.pop-visible {
+        animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      .dept-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .dept-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .dept-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .dept-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      .animate {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .animate.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* MODAL CSS */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 2000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        padding: 20px;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-container {
+        background: white;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 16px;
+        padding: 40px;
+        position: relative;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .modal-overlay.active .modal-container {
+        transform: translateY(0);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 24px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: 0.2s;
+        background: none;
+        border: none;
+      }
+
+      .modal-close:hover {
+        color: var(--primary);
+      }
+
+      .modal-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 140, 26, 0.1);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .modal-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--dark);
+        font-family: "Outfit", sans-serif;
+      }
+
+      .modal-desc {
+        color: var(--muted);
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .modal-btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: var(--dark);
+        color: white;
+        text-align: center;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .modal-btn:hover {
+        background: var(--primary);
+      }
+
+      /* MAP SECTION */
+      .map-section {
+        margin-top: 100px;
+      }
+      .map-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+      .map-frame {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        border-radius: 18px;
+        border: none;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .details-content h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: var(--dark);
+      }
+      .details-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .detail-row {
+        display: flex;
+        margin-bottom: 20px;
+        gap: 15px;
+      }
+      .detail-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 140, 26, 0.1);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .detail-text h5 {
+        font-family: "Outfit", sans-serif;
+        font-size: 16px;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      /* Responsive for Content */
+      @media (max-width: 1024px) {
+        .contact-grid {
+          gap: 40px;
+          grid-template-columns: 1fr;
+        }
+        .dept-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .contact-header h1 {
+          font-size: 32px;
+        }
+        .map-grid {
+          grid-template-columns: 1fr;
+        }
+        .map-frame {
+          height: 350px;
+        }
+        .dept-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .contact-header h1 {
+          font-size: 28px;
+        }
+        .contact-form {
+          padding: 24px 20px;
+        }
+        .map-frame {
+          height: 250px;
+        }
+        /* UPDATED: Adjust country selector width for mobile */
+        .phone-input-group select {
+          width: 85px; /* Reduced width to show only code */
+          padding-left: 8px;
+          font-weight: 600;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          Fusion5 <span>Technologies</span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-link" id="services-toggle"
+              >Services
+              <i
+                class="fa-solid fa-chevron-down"
+                style="font-size: 0.7em; margin-left: 4px; transition: 0.3s"
+              ></i
+            ></a>
+            <div class="dropdown-menu" id="services-menu">
+              <a href="services/ai.html" class="dropdown-item"
+                >Artificial Intelligence</a
+              >
+              <a href="services/cloud.html" class="dropdown-item"
+                >Cloud Computing</a
+              >
+              <a href="services/data-analytics.html" class="dropdown-item"
+                >Data Analytics</a
+              >
+              <a href="services/cyber-security.html" class="dropdown-item"
+                >Cyber Security</a
+              >
+            </div>
+          </div>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="careers.html" class="nav-link">Careers</a>
+          <a href="contact.html" class="btn-header">Let's Talk</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="contact-header animate">
+          <h1>Contact Us</h1>
+          <p>
+            Have a project in mind or need expert consultation? Fill out the
+            form below and our team will get back to you within 24 hours.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-left-content animate">
+            <img
+              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2664&auto=format&fit=crop"
+              alt="Team collaboration in modern office"
+            />
+            <h3>Why Partner with Fusion5 Technologies?</h3>
+            <p>
+              We don't just build technology; we build future-ready businesses
+              through strategic innovation and a client-first approach.
+            </p>
+            <div class="info-list">
+              <div class="info-list-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <p style="margin-bottom: 0">Tailored IT Solutions</p>
+              </div>
+              <div class="info-list-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <p style="margin-bottom: 0">
+                  Cutting-Edge Expertise (AI, Cloud)
+                </p>
+              </div>
+              <div class="info-list-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <p style="margin-bottom: 0">Proven Track Record of Success</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form animate">
+            <h3
+              style="
+                margin-bottom: 20px;
+                font-size: 24px;
+                font-family: &quot;Outfit&quot;, sans-serif;
+              "
+            >
+              Send us a Message
+            </h3>
+            <input type="text" placeholder="Full Name" required />
+            <input type="email" placeholder="Work Email" required />
+
+            <div class="phone-input-group">
+              <select required id="countrySelect">
+                <option value="+93">Afghanistan (+93)</option>
+                <option value="+355">Albania (+355)</option>
+                <option value="+213">Algeria (+213)</option>
+                <option value="+1684">American Samoa (+1684)</option>
+                <option value="+376">Andorra (+376)</option>
+                <option value="+244">Angola (+244)</option>
+                <option value="+1264">Anguilla (+1264)</option>
+                <option value="+672">Antarctica (+672)</option>
+                <option value="+1268">Antigua and Barbuda (+1268)</option>
+                <option value="+54">Argentina (+54)</option>
+                <option value="+374">Armenia (+374)</option>
+                <option value="+297">Aruba (+297)</option>
+                <option value="+61">Australia (+61)</option>
+                <option value="+43">Austria (+43)</option>
+                <option value="+994">Azerbaijan (+994)</option>
+                <option value="+1242">Bahamas (+1242)</option>
+                <option value="+973">Bahrain (+973)</option>
+                <option value="+880">Bangladesh (+880)</option>
+                <option value="+1246">Barbados (+1246)</option>
+                <option value="+375">Belarus (+375)</option>
+                <option value="+32">Belgium (+32)</option>
+                <option value="+501">Belize (+501)</option>
+                <option value="+229">Benin (+229)</option>
+                <option value="+1441">Bermuda (+1441)</option>
+                <option value="+975">Bhutan (+975)</option>
+                <option value="+591">Bolivia (+591)</option>
+                <option value="+387">Bosnia and Herzegovina (+387)</option>
+                <option value="+267">Botswana (+267)</option>
+                <option value="+55">Brazil (+55)</option>
+                <option value="+246">
+                  British Indian Ocean Territory (+246)
+                </option>
+                <option value="+1284">British Virgin Islands (+1284)</option>
+                <option value="+673">Brunei (+673)</option>
+                <option value="+359">Bulgaria (+359)</option>
+                <option value="+226">Burkina Faso (+226)</option>
+                <option value="+257">Burundi (+257)</option>
+                <option value="+855">Cambodia (+855)</option>
+                <option value="+237">Cameroon (+237)</option>
+                <option value="+1">Canada (+1)</option>
+                <option value="+238">Cape Verde (+238)</option>
+                <option value="+1345">Cayman Islands (+1345)</option>
+                <option value="+236">Central African Republic (+236)</option>
+                <option value="+235">Chad (+235)</option>
+                <option value="+56">Chile (+56)</option>
+                <option value="+86">China (+86)</option>
+                <option value="+61">Christmas Island (+61)</option>
+                <option value="+61">Cocos Islands (+61)</option>
+                <option value="+57">Colombia (+57)</option>
+                <option value="+269">Comoros (+269)</option>
+                <option value="+682">Cook Islands (+682)</option>
+                <option value="+506">Costa Rica (+506)</option>
+                <option value="+385">Croatia (+385)</option>
+                <option value="+53">Cuba (+53)</option>
+                <option value="+599">Curacao (+599)</option>
+                <option value="+357">Cyprus (+357)</option>
+                <option value="+420">Czech Republic (+420)</option>
+                <option value="+243">
+                  Democratic Republic of the Congo (+243)
+                </option>
+                <option value="+45">Denmark (+45)</option>
+                <option value="+253">Djibouti (+253)</option>
+                <option value="+1767">Dominica (+1767)</option>
+                <option value="+1809">Dominican Republic (+1809)</option>
+                <option value="+670">East Timor (+670)</option>
+                <option value="+593">Ecuador (+593)</option>
+                <option value="+20">Egypt (+20)</option>
+                <option value="+503">El Salvador (+503)</option>
+                <option value="+240">Equatorial Guinea (+240)</option>
+                <option value="+291">Eritrea (+291)</option>
+                <option value="+372">Estonia (+372)</option>
+                <option value="+251">Ethiopia (+251)</option>
+                <option value="+500">Falkland Islands (+500)</option>
+                <option value="+298">Faroe Islands (+298)</option>
+                <option value="+679">Fiji (+679)</option>
+                <option value="+358">Finland (+358)</option>
+                <option value="+33">France (+33)</option>
+                <option value="+689">French Polynesia (+689)</option>
+                <option value="+241">Gabon (+241)</option>
+                <option value="+220">Gambia (+220)</option>
+                <option value="+995">Georgia (+995)</option>
+                <option value="+49">Germany (+49)</option>
+                <option value="+233">Ghana (+233)</option>
+                <option value="+350">Gibraltar (+350)</option>
+                <option value="+30">Greece (+30)</option>
+                <option value="+299">Greenland (+299)</option>
+                <option value="+1473">Grenada (+1473)</option>
+                <option value="+1671">Guam (+1671)</option>
+                <option value="+502">Guatemala (+502)</option>
+                <option value="+44">Guernsey (+44)</option>
+                <option value="+224">Guinea (+224)</option>
+                <option value="+245">Guinea-Bissau (+245)</option>
+                <option value="+592">Guyana (+592)</option>
+                <option value="+509">Haiti (+509)</option>
+                <option value="+504">Honduras (+504)</option>
+                <option value="+852">Hong Kong (+852)</option>
+                <option value="+36">Hungary (+36)</option>
+                <option value="+354">Iceland (+354)</option>
+                <option selected value="+91">India (+91)</option>
+                <option value="+62">Indonesia (+62)</option>
+                <option value="+98">Iran (+98)</option>
+                <option value="+964">Iraq (+964)</option>
+                <option value="+353">Ireland (+353)</option>
+                <option value="+44">Isle of Man (+44)</option>
+                <option value="+972">Israel (+972)</option>
+                <option value="+39">Italy (+39)</option>
+                <option value="+225">Ivory Coast (+225)</option>
+                <option value="+1876">Jamaica (+1876)</option>
+                <option value="+81">Japan (+81)</option>
+                <option value="+44">Jersey (+44)</option>
+                <option value="+962">Jordan (+962)</option>
+                <option value="+7">Kazakhstan (+7)</option>
+                <option value="+254">Kenya (+254)</option>
+                <option value="+686">Kiribati (+686)</option>
+                <option value="+383">Kosovo (+383)</option>
+                <option value="+965">Kuwait (+965)</option>
+                <option value="+996">Kyrgyzstan (+996)</option>
+                <option value="+856">Laos (+856)</option>
+                <option value="+371">Latvia (+371)</option>
+                <option value="+961">Lebanon (+961)</option>
+                <option value="+266">Lesotho (+266)</option>
+                <option value="+231">Liberia (+231)</option>
+                <option value="+218">Libya (+218)</option>
+                <option value="+423">Liechtenstein (+423)</option>
+                <option value="+370">Lithuania (+370)</option>
+                <option value="+352">Luxembourg (+352)</option>
+                <option value="+853">Macau (+853)</option>
+                <option value="+389">Macedonia (+389)</option>
+                <option value="+261">Madagascar (+261)</option>
+                <option value="+265">Malawi (+265)</option>
+                <option value="+60">Malaysia (+60)</option>
+                <option value="+960">Maldives (+960)</option>
+                <option value="+223">Mali (+223)</option>
+                <option value="+356">Malta (+356)</option>
+                <option value="+692">Marshall Islands (+692)</option>
+                <option value="+222">Mauritania (+222)</option>
+                <option value="+230">Mauritius (+230)</option>
+                <option value="+262">Mayotte (+262)</option>
+                <option value="+52">Mexico (+52)</option>
+                <option value="+691">Micronesia (+691)</option>
+                <option value="+373">Moldova (+373)</option>
+                <option value="+377">Monaco (+377)</option>
+                <option value="+976">Mongolia (+976)</option>
+                <option value="+382">Montenegro (+382)</option>
+                <option value="+1664">Montserrat (+1664)</option>
+                <option value="+212">Morocco (+212)</option>
+                <option value="+258">Mozambique (+258)</option>
+                <option value="+95">Myanmar (+95)</option>
+                <option value="+264">Namibia (+264)</option>
+                <option value="+674">Nauru (+674)</option>
+                <option value="+977">Nepal (+977)</option>
+                <option value="+31">Netherlands (+31)</option>
+                <option value="+599">Netherlands Antilles (+599)</option>
+                <option value="+687">New Caledonia (+687)</option>
+                <option value="+64">New Zealand (+64)</option>
+                <option value="+505">Nicaragua (+505)</option>
+                <option value="+227">Niger (+227)</option>
+                <option value="+234">Nigeria (+234)</option>
+                <option value="+683">Niue (+683)</option>
+                <option value="+850">North Korea (+850)</option>
+                <option value="+1670">Northern Mariana Islands (+1670)</option>
+                <option value="+47">Norway (+47)</option>
+                <option value="+968">Oman (+968)</option>
+                <option value="+92">Pakistan (+92)</option>
+                <option value="+680">Palau (+680)</option>
+                <option value="+970">Palestine (+970)</option>
+                <option value="+507">Panama (+507)</option>
+                <option value="+675">Papua New Guinea (+675)</option>
+                <option value="+595">Paraguay (+595)</option>
+                <option value="+51">Peru (+51)</option>
+                <option value="+63">Philippines (+63)</option>
+                <option value="+64">Pitcairn (+64)</option>
+                <option value="+48">Poland (+48)</option>
+                <option value="+351">Portugal (+351)</option>
+                <option value="+1787">Puerto Rico (+1787)</option>
+                <option value="+974">Qatar (+974)</option>
+                <option value="+242">Republic of the Congo (+242)</option>
+                <option value="+262">Reunion (+262)</option>
+                <option value="+40">Romania (+40)</option>
+                <option value="+7">Russia (+7)</option>
+                <option value="+250">Rwanda (+250)</option>
+                <option value="+590">Saint Barthelemy (+590)</option>
+                <option value="+290">Saint Helena (+290)</option>
+                <option value="+1869">Saint Kitts and Nevis (+1869)</option>
+                <option value="+1758">Saint Lucia (+1758)</option>
+                <option value="+590">Saint Martin (+590)</option>
+                <option value="+508">Saint Pierre and Miquelon (+508)</option>
+                <option value="+1784">
+                  Saint Vincent and the Grenadines (+1784)
+                </option>
+                <option value="+685">Samoa (+685)</option>
+                <option value="+378">San Marino (+378)</option>
+                <option value="+239">Sao Tome and Principe (+239)</option>
+                <option value="+966">Saudi Arabia (+966)</option>
+                <option value="+221">Senegal (+221)</option>
+                <option value="+381">Serbia (+381)</option>
+                <option value="+248">Seychelles (+248)</option>
+                <option value="+232">Sierra Leone (+232)</option>
+                <option value="+65">Singapore (+65)</option>
+                <option value="+1721">Sint Maarten (+1721)</option>
+                <option value="+421">Slovakia (+421)</option>
+                <option value="+386">Slovenia (+386)</option>
+                <option value="+677">Solomon Islands (+677)</option>
+                <option value="+252">Somalia (+252)</option>
+                <option value="+27">South Africa (+27)</option>
+                <option value="+82">South Korea (+82)</option>
+                <option value="+211">South Sudan (+211)</option>
+                <option value="+34">Spain (+34)</option>
+                <option value="+94">Sri Lanka (+94)</option>
+                <option value="+249">Sudan (+249)</option>
+                <option value="+597">Suriname (+597)</option>
+                <option value="+47">Svalbard and Jan Mayen (+47)</option>
+                <option value="+268">Swaziland (+268)</option>
+                <option value="+46">Sweden (+46)</option>
+                <option value="+41">Switzerland (+41)</option>
+                <option value="+963">Syria (+963)</option>
+                <option value="+886">Taiwan (+886)</option>
+                <option value="+992">Tajikistan (+992)</option>
+                <option value="+255">Tanzania (+255)</option>
+                <option value="+66">Thailand (+66)</option>
+                <option value="+228">Togo (+228)</option>
+                <option value="+690">Tokelau (+690)</option>
+                <option value="+676">Tonga (+676)</option>
+                <option value="+1868">Trinidad and Tobago (+1868)</option>
+                <option value="+216">Tunisia (+216)</option>
+                <option value="+90">Turkey (+90)</option>
+                <option value="+993">Turkmenistan (+993)</option>
+                <option value="+1649">Turks and Caicos Islands (+1649)</option>
+                <option value="+688">Tuvalu (+688)</option>
+                <option value="+1340">U.S. Virgin Islands (+1340)</option>
+                <option value="+256">Uganda (+256)</option>
+                <option value="+380">Ukraine (+380)</option>
+                <option value="+971">United Arab Emirates (+971)</option>
+                <option value="+44">United Kingdom (+44)</option>
+                <option value="+1">United States (+1)</option>
+                <option value="+598">Uruguay (+598)</option>
+                <option value="+998">Uzbekistan (+998)</option>
+                <option value="+678">Vanuatu (+678)</option>
+                <option value="+39">Vatican (+39)</option>
+                <option value="+58">Venezuela (+58)</option>
+                <option value="+84">Vietnam (+84)</option>
+                <option value="+681">Wallis and Futuna (+681)</option>
+                <option value="+212">Western Sahara (+212)</option>
+                <option value="+967">Yemen (+967)</option>
+                <option value="+260">Zambia (+260)</option>
+                <option value="+263">Zimbabwe (+263)</option>
+              </select>
+              <input type="tel" placeholder="Mobile Number" required />
+            </div>
+
+            <input type="text" placeholder="Company Name" />
+            <select>
+              <option selected disabled>How can we help you?</option>
+              <option>Cloud Solutions</option>
+              <option>Cybersecurity</option>
+              <option>AI & Data Analytics</option>
+              <option>IT Consulting</option>
+              <option>Other Inquiry</option>
+            </select>
+            <textarea
+              rows="4"
+              placeholder="Tell us about your project requirements..."
+            ></textarea>
+            <button class="btn-primary-form" style="width: 100%">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <section class="dept-section">
+          <div class="dept-header animate">
+            <h2>Reach the Right Team</h2>
+            <p>
+              Connect directly with the department you need to ensure a faster
+              response to your inquiry.
+            </p>
+          </div>
+
+          <div class="dept-grid">
+            <div class="dept-card pop-animate" onclick="openModal('sales')">
+              <div class="dept-content">
+                <div class="dept-icon">
+                  <i class="fa-solid fa-handshake"></i>
+                </div>
+                <h4>Sales & Partnerships</h4>
+                <p>
+                  Ready to start your digital transformation? Our solution
+                  experts are here to guide you through our services.
+                </p>
+              </div>
+              <div class="dept-link">
+                Contact Sales <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+
+            <div class="dept-card pop-animate" onclick="openModal('careers')">
+              <div class="dept-content">
+                <div class="dept-icon">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h4>Careers & HR</h4>
+                <p>
+                  Interested in joining Fusion5? Explore our open positions and
+                  become part of our global innovation team.
+                </p>
+              </div>
+              <div class="dept-link">
+                View Openings <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+
+            <div class="dept-card pop-animate" onclick="openModal('support')">
+              <div class="dept-content">
+                <div class="dept-icon">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <h4>Technical Support</h4>
+                <p>
+                  Already a client? Get 24/7 technical assistance for your
+                  existing products and services.
+                </p>
+              </div>
+              <div class="dept-link">
+                Get Support <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+
+            <div class="dept-card pop-animate" onclick="openModal('media')">
+              <div class="dept-content">
+                <div class="dept-icon">
+                  <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h4>Media & PR</h4>
+                <p>
+                  For press inquiries, brand assets, and public relations
+                  matters, please reach out to our media team.
+                </p>
+              </div>
+              <div class="dept-link">
+                Media Inquiries <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="map-section animate">
+          <div class="map-grid">
+            <div class="map-wrapper">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.12151662998!2d78.38407731487714!3d17.44525298804439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9158f201b205%3A0x11bbe7be7792411b!2sMadhapur%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1672300000000!5m2!1sen!2sin"
+                class="map-frame"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              >
+              </iframe>
+            </div>
+
+            <div class="details-content">
+              <h3>Visit Our Headquarters</h3>
+              <p style="color: var(--muted); margin-bottom: 30px">
+                Experience our state-of-the-art innovation center. We are open
+                for client visits by appointment to showcase our R&D labs.
+              </p>
+
+              <div class="details-card">
+                <div class="detail-row">
+                  <div class="detail-icon">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                  </div>
+                  <div class="detail-text">
+                    <h5>Address</h5>
+                    <p>Madhapur, 100 ft road<br />Hyderabad, 500081</p>
+                  </div>
+                </div>
+
+                <div class="detail-row">
+                  <div class="detail-icon">
+                    <i class="fa-regular fa-clock"></i>
+                  </div>
+                  <div class="detail-text">
+                    <h5>Opening Hours</h5>
+                    <p>Mon - Fri: 9:00 AM - 6:00 PM<br />Sat - Sun: Closed</p>
+                  </div>
+                </div>
+
+                <div class="detail-row" style="margin-bottom: 0">
+                  <div class="detail-icon">
+                    <i class="fa-solid fa-phone-volume"></i>
+                  </div>
+                  <div class="detail-text">
+                    <h5>Global Support</h5>
+                    <p>+91-9603985175<br />hrmanager@fusion5-tech.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <a href="index.html" class="logo" style="color: white">
+              Fusion5 <span>Technologies</span>
+            </a>
+            <p>
+              Empowering enterprises with next-generation technology solutions.
+              From cloud infrastructure to cognitive computing, we build the
+              future.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Services</h4>
+            <a href="services/ai.html">Artificial Intelligence</a>
+            <a href="services/cloud.html">Cloud Solutions</a>
+            <a href="services/data-analytics.html">Data Analytics</a>
+            <a href="services/cyber-security.html">Cyber Security</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="projects.html">Projects</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact</a>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Contact Us</h4>
+            <a href="mailto:hrmanager@fusion5-tech.com">
+              <i
+                class="fa-solid fa-envelope"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              hrmanager@fusion5-tech.com
+            </a>
+            <a href="tel:+91-9603985175">
+              <i
+                class="fa-solid fa-phone"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              +91-9603985175
+            </a>
+            <p>
+              <i
+                class="fa-solid fa-location-dot"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              Madhapur, 100 ft road<br />Hyderabad, 500081
+            </p>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © 2025 Fusion5 Technologies Consulting. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-container">
+        <button class="modal-close" onclick="closeModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-icon" id="modalIcon">
+          <i class="fa-solid fa-info"></i>
+        </div>
+        <h3 class="modal-title" id="modalTitle">Modal Title</h3>
+        <p class="modal-desc" id="modalDesc">Modal Description goes here.</p>
+        <button class="modal-btn" onclick="closeModal()">Got it</button>
+      </div>
+    </div>
+
+    <script>
+      // --- HEADER LOGIC ---
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.getElementById("nav");
+
+      const servicesToggle = document.getElementById("services-toggle");
+      const servicesMenu = document.getElementById("services-menu");
+      const servicesIcon = servicesToggle
+        ? servicesToggle.querySelector("i")
+        : null;
+
+      if (hamburger && nav) {
+        hamburger.addEventListener("click", () => {
+          nav.classList.toggle("active");
+          hamburger.innerHTML = nav.classList.contains("active")
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+      }
+
+      // Dropdown toggle logic for Mobile/Tablet Menu
+      if (servicesToggle && servicesMenu) {
+        servicesToggle.addEventListener("click", (e) => {
+          if (window.innerWidth <= 992) {
+            e.preventDefault();
+            servicesMenu.classList.toggle("show-mobile");
+
+            if (servicesIcon) {
+              if (servicesMenu.classList.contains("show-mobile")) {
+                servicesIcon.style.transform = "rotate(180deg)";
+              } else {
+                servicesIcon.style.transform = "rotate(0deg)";
+              }
+            }
+          }
+        });
+      }
+
+      // --- PAGE ANIMATION LOGIC ---
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("show");
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document
+        .querySelectorAll(".animate")
+        .forEach((el) => observer.observe(el));
+
+      // Pop Animation
+      const popObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("pop-visible");
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document
+        .querySelectorAll(".pop-animate")
+        .forEach((el) => popObserver.observe(el));
+
+      // --- MODAL LOGIC ---
+      const modalOverlay = document.getElementById("modalOverlay");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalIcon = document.getElementById("modalIcon");
+
+      const modalContent = {
+        sales: {
+          title: "Contact Sales",
+          desc: "Our sales team is ready to discuss your project needs. \n\nEmail: sales@fusion5-tech.com\nPhone: +91-9603985175\n\nWe typically respond within 24 hours.",
+          icon: '<i class="fa-solid fa-handshake"></i>',
+        },
+        careers: {
+          title: "Join Our Team",
+          desc: "We are always looking for talented individuals. Send your resume and portfolio to our HR department.\n\nEmail: careers@fusion5-tech.com",
+          icon: '<i class="fa-solid fa-briefcase"></i>',
+        },
+        support: {
+          title: "Technical Support",
+          desc: "Need immediate assistance with our products? Raise a ticket via our portal or contact support directly.\n\nEmail: support@fusion5-tech.com\n24/7 Hotline: +91-9603985175",
+          icon: '<i class="fa-solid fa-headset"></i>',
+        },
+        media: {
+          title: "Media & PR",
+          desc: "For press inquiries, brand assets, and public relations, please contact our PR team.\n\nEmail: pr@fusion5-tech.com",
+          icon: '<i class="fa-solid fa-bullhorn"></i>',
+        },
+      };
+
+      function openModal(type) {
+        const content = modalContent[type];
+        if (content) {
+          modalTitle.innerText = content.title;
+          modalDesc.innerText = content.desc;
+          modalIcon.innerHTML = content.icon;
+          modalOverlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      function closeModal() {
+        modalOverlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+
+      // --- MOBILE COUNTRY CODE SWITCHER ---
+      const countrySelect = document.querySelector(".phone-input-group select");
+      const phoneInput = document.querySelector(
+        ".phone-input-group input[type='tel']",
+      );
+
+      // Map of major country codes to their mobile digit lengths
+      const countryMobileLengths = {
+        "+91": 10, // India
+        "+1": 10, // USA/Canada
+        "+44": 11, // UK (often 10 or 11 depending on if 0 is included, defaulting to safe 11)
+        "+61": 9, // Australia
+        "+971": 9, // UAE
+        "+65": 8, // Singapore
+        "+86": 11, // China
+        "+81": 10, // Japan
+        "+49": 11, // Germany
+        "+33": 9, // France
+        "+82": 10, // South Korea
+        "+7": 10, // Russia/Kazakhstan
+        "+55": 11, // Brazil
+      };
+
+      function formatMobileSelect() {
+        // Mobile text shortening logic
+        if (window.innerWidth <= 480) {
+          Array.from(countrySelect.options).forEach((opt) => {
+            if (!opt.hasAttribute("data-original")) {
+              opt.setAttribute("data-original", opt.text);
+            }
+          });
+          const selectedOpt =
+            countrySelect.options[countrySelect.selectedIndex];
+          if (selectedOpt.getAttribute("data-original")) {
+            selectedOpt.text = selectedOpt.value;
+          }
+        } else {
+          Array.from(countrySelect.options).forEach((opt) => {
+            if (opt.hasAttribute("data-original")) {
+              opt.text = opt.getAttribute("data-original");
+            }
+          });
+        }
+      }
+
+      function updatePhoneConstraints() {
+        const code = countrySelect.value;
+        // Default to 15 if not in our strict map (safe international standard)
+        const maxLength = countryMobileLengths[code] || 15;
+
+        phoneInput.maxLength = maxLength;
+        phoneInput.placeholder = `Mobile Number (${maxLength} digits)`;
+
+        // If current value is longer than new max length, trim it
+        if (phoneInput.value.length > maxLength) {
+          phoneInput.value = phoneInput.value.slice(0, maxLength);
+        }
+      }
+
+      // Enforce only numeric input
+      phoneInput.addEventListener("input", function (e) {
+        this.value = this.value.replace(/[^0-9]/g, "");
+      });
+
+      if (countrySelect) {
+        countrySelect.addEventListener("focus", () => {
+          if (window.innerWidth <= 480) {
+            const selectedOpt =
+              countrySelect.options[countrySelect.selectedIndex];
+            if (selectedOpt.hasAttribute("data-original")) {
+              selectedOpt.text = selectedOpt.getAttribute("data-original");
+            }
+          }
+        });
+
+        // Combined listeners
+        countrySelect.addEventListener("blur", () => {
+          formatMobileSelect();
+        });
+
+        countrySelect.addEventListener("change", () => {
+          formatMobileSelect();
+          updatePhoneConstraints();
+        });
+
+        window.addEventListener("resize", formatMobileSelect);
+
+        // Initial run
+        formatMobileSelect();
+        updatePhoneConstraints();
+      }
+    </script>
+  </body>
+</html>

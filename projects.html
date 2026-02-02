@@ -1,0 +1,2003 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Projects | Fusion5 Technologies</title>
+    <link rel="icon" type="image/png" href="./assets/images/F5LOGO.jpeg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <style>
+      /* =========================================
+         1. GLOBAL STYLES & VARIABLES
+         ========================================= */
+      :root {
+        --primary: #ff8c1a;
+        --primary-dark: #e67300;
+        --secondary: #3b82f6;
+        --dark: #0f172a;
+        --darker: #020617;
+        --muted: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --soft: #f1f5f9;
+        --border: #e2e8f0;
+        --container: 1200px;
+        --font-family: "Inter", sans-serif;
+        --gradient: linear-gradient(135deg, #ff8c1a, #ff5e00);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--dark);
+        line-height: 1.65;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        max-width: var(--container) !important;
+        margin: auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      /* =========================================
+         2. HEADER STYLES
+         ========================================= */
+      .header {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--dark);
+        font-family: "Outfit", sans-serif;
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        font-weight: 500;
+        color: var(--dark);
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary);
+        background: rgba(255, 140, 26, 0.05);
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      @media (min-width: 993px) {
+        .nav-dropdown:hover .dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        width: 260px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s ease;
+        z-index: 1001;
+      }
+      .dropdown-item {
+        display: block;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: var(--dark);
+      }
+      .dropdown-item:hover {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      .btn-header {
+        background: var(--dark);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-left: 16px;
+      }
+      .btn-header:hover {
+        background: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 140, 26, 0.3);
+        color: white;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--dark);
+      }
+
+      /* Header Responsive */
+      @media (max-width: 1024px) {
+        .header-inner {
+          padding: 0 32px;
+        }
+      }
+
+      /* Mobile Menu Styles */
+      @media (max-width: 992px) {
+        .hamburger {
+          display: block;
+        }
+        .nav {
+          display: none;
+        }
+        .nav.active {
+          display: flex;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: white;
+          padding: 20px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          align-items: flex-start;
+          z-index: 999;
+          border-bottom: 1px solid var(--border);
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+        .nav.active .nav-link {
+          width: 100%;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--soft);
+          border-radius: 0;
+        }
+        .nav.active .nav-dropdown {
+          width: 100%;
+        }
+        .nav.active .dropdown-menu {
+          position: static;
+          width: 100%;
+          transform: none;
+          box-shadow: none;
+          border: none;
+          padding-left: 20px;
+          display: none;
+          opacity: 1;
+          visibility: visible;
+          background: var(--soft);
+          margin-top: 5px;
+          margin-bottom: 5px;
+        }
+        .nav.active .dropdown-menu.show-mobile {
+          display: block;
+        }
+        .nav.active .btn-header {
+          display: block;
+          background: transparent;
+          color: var(--dark);
+          padding: 12px 0;
+          border-radius: 0;
+          margin: 0;
+          width: 100%;
+          text-align: left;
+          box-shadow: none;
+          font-weight: 500;
+          border-bottom: 1px solid var(--soft);
+          font-size: 16px;
+        }
+        .nav.active .btn-header:hover {
+          color: var(--primary);
+          background: rgba(255, 140, 26, 0.05);
+          transform: none;
+        }
+        .logo {
+          font-size: 20px;
+          gap: 8px;
+        }
+      }
+
+      /* =========================================
+         3. PROJECTS PAGE SPECIFIC STYLES
+         ========================================= */
+      /* Animation Classes */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* HERO with VIDEO */
+      .hero {
+        background: var(--darker);
+        color: white;
+        padding: 120px 0 160px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Video Background */
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      /* HERO OVERLAY */
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(2, 6, 23, 0.8) 0%,
+          rgba(2, 6, 23, 0.3) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 16px;
+        background: rgba(255, 140, 26, 0.1);
+        border: 1px solid rgba(255, 140, 26, 0.3);
+        border-radius: 50px;
+        color: var(--primary);
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        backdrop-filter: blur(5px);
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 6vw, 5rem);
+        color: white;
+        margin-bottom: 24px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .hero p {
+        font-size: 1.25rem;
+        color: #e2e8f0;
+        max-width: 600px;
+        margin-bottom: 40px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255, 140, 26, 0.4);
+      }
+
+      /* IMPACT METRICS */
+      .stats-bar {
+        margin-top: -80px;
+        position: relative;
+        z-index: 10;
+        margin-bottom: 100px;
+      }
+      .stats-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        border: 1px solid var(--border);
+      }
+      .stat-item {
+        text-align: center;
+        padding: 10px;
+        border-right: 1px solid var(--soft);
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--primary);
+        display: block;
+        line-height: 1;
+        margin-bottom: 8px;
+        font-family: "Outfit", sans-serif;
+      }
+      .stat-label {
+        color: var(--muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+      }
+
+      /* FILTERS */
+      .filters-section {
+        margin-bottom: 60px;
+      }
+      .filter-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .filter-container {
+        display: inline-flex;
+        background: var(--white);
+        padding: 6px;
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        overflow-x: auto;
+        max-width: 100%;
+      }
+      .filter-btn {
+        padding: 10px 24px;
+        border-radius: 50px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        white-space: nowrap;
+      }
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--primary);
+        color: white;
+      }
+      .search-box {
+        position: relative;
+      }
+      .search-box input {
+        padding: 12px 20px 12px 45px;
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        width: 300px;
+        font-size: 0.95rem;
+        outline: none;
+        transition: 0.3s;
+      }
+      .search-box input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(255, 140, 26, 0.1);
+      }
+      .search-box i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+
+      /* PROJECTS GRID */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 40px;
+        margin-bottom: 120px;
+      }
+      .project-card {
+        background: var(--white);
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+      }
+      .project-card.hidden {
+        display: none;
+      }
+      .project-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        border-color: rgba(255, 140, 26, 0.3);
+      }
+      .project-image {
+        height: 260px;
+        background: var(--soft);
+        position: relative;
+        overflow: hidden;
+      }
+      .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.6s ease;
+      }
+      .project-card:hover .project-image img {
+        transform: scale(1.05);
+      }
+      .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+      .view-btn {
+        background: white;
+        color: var(--dark);
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 700;
+        transform: translateY(20px);
+        transition: 0.4s;
+      }
+      .project-card:hover .view-btn {
+        transform: translateY(0);
+      }
+      .project-content {
+        padding: 32px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-tags {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--primary);
+        background: rgba(255, 140, 26, 0.1);
+        padding: 6px 12px;
+        border-radius: 6px;
+      }
+      .project-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        font-weight: 700;
+      }
+      .project-content p {
+        color: var(--muted);
+        font-size: 1rem;
+        margin-bottom: 24px;
+        flex-grow: 1;
+      }
+      .project-footer {
+        padding-top: 20px;
+        border-top: 1px solid var(--soft);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .client-info i {
+        color: var(--primary);
+        margin-right: 6px;
+      }
+
+      /* FEATURED SECTION */
+      .featured-section {
+        margin-bottom: 120px;
+      }
+      .featured-card {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        border-radius: 32px;
+        padding: 60px;
+        color: white;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .featured-bg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop");
+        background-size: cover;
+        opacity: 0.1;
+        mix-blend-mode: overlay;
+      }
+      .featured-content {
+        position: relative;
+        z-index: 2;
+      }
+      .featured-label {
+        color: var(--primary);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .featured-content h2 {
+        color: white;
+        font-size: 2.75rem;
+        margin-bottom: 24px;
+      }
+      .featured-content p {
+        color: #cbd5e1;
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+        line-height: 1.8;
+      }
+      .featured-stats {
+        display: flex;
+        gap: 40px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .f-stat h4 {
+        color: var(--primary);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .f-stat span {
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+      .featured-preview {
+        position: relative;
+        z-index: 2;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        transform: perspective(1000px) rotateY(-5deg);
+        transition: 0.5s;
+        cursor: pointer;
+      }
+      .featured-card:hover .featured-preview {
+        transform: perspective(1000px) rotateY(0deg);
+      }
+
+      /* --- CTA SECTION (UPDATED TO ORANGE BACKGROUND) --- */
+      .cta-section {
+        text-align: center;
+        padding: 100px 0;
+        /* Using the global gradient variable for the orange background */
+        background: var(--gradient);
+        border-radius: 40px;
+        margin-bottom: 80px;
+        color: white; /* Ensure all text is white by default */
+      }
+      .cta-section h2 {
+        font-size: 3rem;
+        margin-bottom: 24px;
+        color: white; /* Force heading white */
+      }
+      /* Paragraph inside CTA needs to be white, overriding inline styles via specificity */
+      .cta-section p {
+        color: rgba(255, 255, 255, 0.95) !important;
+      }
+      /* Button inside CTA - Inverted style for visibility */
+      .cta-section .btn-primary {
+        background: white;
+        color: var(--primary-dark);
+      }
+      .cta-section .btn-primary:hover {
+        background: var(--dark);
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      /* MODAL */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(8px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+        padding: 20px;
+      }
+      .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        position: relative;
+        transform: scale(0.9);
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .modal-overlay.active .modal-content {
+        transform: scale(1);
+      }
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        z-index: 10;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+      }
+      .modal-close:hover {
+        background: var(--primary);
+        color: white;
+      }
+      .modal-header-img {
+        height: 300px;
+        width: 100%;
+        object-fit: cover;
+      }
+      .modal-body {
+        padding: 40px;
+      }
+      .modal-title {
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+      }
+      .modal-meta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 24px;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .modal-meta span i {
+        color: var(--primary);
+        margin-right: 6px;
+      }
+      .modal-desc {
+        font-size: 1.1rem;
+        color: #475569;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+      .modal-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        background: var(--soft);
+        padding: 24px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+      }
+      .mf-item h4 {
+        margin-bottom: 8px;
+        color: var(--dark);
+      }
+      .mf-item p {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      /* =========================================
+         4. FOOTER STYLES
+         ========================================= */
+      .footer {
+        background: var(--darker);
+        color: white;
+        padding: 80px 0 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-family: "Outfit", sans-serif;
+        margin-top: auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+      .footer-info p {
+        color: #94a3b8;
+        margin: 20px 0;
+        max-width: 300px;
+        line-height: 1.6;
+      }
+      .footer h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+      .footer-links a {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        font-family: "Inter", sans-serif;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: 0.3s;
+      }
+      .social-btn:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #64748b;
+        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+      }
+      .hide-on-mobile {
+        display: block;
+      }
+
+      /* =========================================
+         5. MERGED RESPONSIVE QUERIES
+         ========================================= */
+
+      /* TABLET (max 1024px) */
+      @media (max-width: 1024px) {
+        /* Footer Grid */
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 50px 30px;
+        }
+        .hide-on-mobile {
+          display: block !important;
+        }
+
+        /* Projects Page Tablet */
+        .stats-card {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        .stat-item {
+          border-right: none;
+          border-bottom: 1px solid var(--soft);
+          padding: 24px;
+        }
+        .stat-item:nth-child(3),
+        .stat-item:nth-child(4) {
+          border-bottom: none;
+        }
+        .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .featured-card {
+          grid-template-columns: 1fr;
+          padding: 40px;
+          text-align: center;
+        }
+        .featured-preview {
+          transform: none;
+          margin-top: 30px;
+        }
+        .featured-stats {
+          justify-content: center;
+        }
+      }
+
+      /* MOBILE (max 767px) */
+      @media (max-width: 767px) {
+        /* Footer Mobile */
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hide-on-mobile {
+          display: none !important;
+        }
+
+        /* Projects Page Mobile */
+        .hero {
+          padding: 80px 0 120px;
+          text-align: center;
+        }
+        .hero h1 {
+          font-size: 3rem;
+        }
+        .stats-bar {
+          margin-top: -60px;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .filter-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .search-box input {
+          width: 100%;
+        }
+        .featured-content h2 {
+          font-size: 2rem;
+        }
+      }
+
+      /* Very Small Mobile (max 480px) */
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 18px;
+        }
+        .container {
+          padding: 0 16px;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .stats-card {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .stat-item {
+          border-right: none;
+          border-bottom: 1px solid var(--soft);
+          padding: 20px 0;
+        }
+        .stat-item:last-child {
+          border-bottom: none;
+        }
+        .project-image {
+          height: 200px;
+        }
+        .project-content {
+          padding: 24px;
+        }
+        .featured-card {
+          padding: 24px;
+        }
+        .featured-stats {
+          flex-direction: column;
+          gap: 24px;
+        }
+        .cta-section h2 {
+          font-size: 2rem;
+        }
+        .modal-features {
+          grid-template-columns: 1fr;
+        }
+        .modal-title {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          Fusion5 <span>Technologies</span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-link" id="services-toggle"
+              >Services
+              <i
+                class="fa-solid fa-chevron-down"
+                style="font-size: 0.7em; margin-left: 4px; transition: 0.3s"
+              ></i
+            ></a>
+            <div class="dropdown-menu" id="services-menu">
+              <a href="services/ai.html" class="dropdown-item"
+                >Artificial Intelligence</a
+              >
+              <a href="services/cloud.html" class="dropdown-item"
+                >Cloud Computing</a
+              >
+              <a href="services/data-analytics.html" class="dropdown-item"
+                >Data Analytics</a
+              >
+              <a href="services/cyber-security.html" class="dropdown-item"
+                >Cyber Security</a
+              >
+            </div>
+          </div>
+          <a href="projects.html" class="nav-link active">Projects</a>
+          <a href="careers.html" class="nav-link">Careers</a>
+          <a href="contact.html" class="btn-header">Let's Talk</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero reveal">
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <div class="badge">Innovation Portfolio</div>
+        <h1>Engineering the Future of Digital Business</h1>
+        <p>
+          Explore our successfully delivered projects. From AI-driven analytics
+          platforms to secure cloud infrastructures, we build solutions that
+          drive growth.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">View Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container stats-bar reveal">
+      <div class="stats-card">
+        <div class="stat-item">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Projects Delivered</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Client Retention</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15+</span>
+          <span class="stat-label">Countries Served</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">50M+</span>
+          <span class="stat-label">Users Impacted</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container featured-section reveal">
+      <div class="featured-card">
+        <div class="featured-content">
+          <span class="featured-label">Featured Case Study</span>
+          <h2>Global FinTech Migration</h2>
+          <p>
+            We modernized the legacy infrastructure of a leading financial
+            institution, migrating 50TB of data to a secure hybrid cloud
+            environment with zero downtime.
+          </p>
+
+          <div class="featured-stats">
+            <div class="f-stat">
+              <h4>40%</h4>
+              <span>Cost Reduction</span>
+            </div>
+            <div class="f-stat">
+              <h4>3x</h4>
+              <span>Speed Increase</span>
+            </div>
+          </div>
+
+          <button
+            class="btn-primary"
+            style="background: var(--primary); margin-top: 30px"
+            onclick="
+              openModal({
+                title: 'Global FinTech Migration',
+                img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+                desc: 'This project involved a complete digital transformation for a Top 50 global bank. We migrated legacy mainframes to a secure hybrid cloud architecture using AWS and Azure. The result was a significant reduction in operational costs and a massive boost in transaction processing speed.',
+                client: 'Global FinTech Corp',
+                stack: 'AWS, Azure, Docker, Kubernetes',
+                features: [
+                  {
+                    title: 'Zero Downtime',
+                    text: 'Performed active-active migration with 0% downtime.',
+                  },
+                  {
+                    title: 'Security Compliance',
+                    text: 'Achieved ISO 27001 and GDPR compliance.',
+                  },
+                ],
+              })
+            "
+          >
+            Read Case Study
+          </button>
+        </div>
+
+        <div
+          class="featured-preview"
+          onclick="
+            openModal({
+              title: 'Global FinTech Migration',
+              img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+              desc: 'This project involved a complete digital transformation for a Top 50 global bank. We migrated legacy mainframes to a secure hybrid cloud architecture using AWS and Azure. The result was a significant reduction in operational costs and a massive boost in transaction processing speed.',
+              client: 'Global FinTech Corp',
+              stack: 'AWS, Azure, Docker, Kubernetes',
+              features: [
+                {
+                  title: 'Zero Downtime',
+                  text: 'Performed active-active migration with 0% downtime.',
+                },
+                {
+                  title: 'Security Compliance',
+                  text: 'Achieved ISO 27001 and GDPR compliance.',
+                },
+              ],
+            })
+          "
+        >
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop"
+            alt="Fintech Dashboard"
+            style="width: 100%; display: block"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="container" id="projects">
+      <div class="filters-section reveal">
+        <div class="filter-header">
+          <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">
+              All Projects
+            </button>
+            <button class="filter-btn" data-filter="cloud">
+              Cloud & DevOps
+            </button>
+            <button class="filter-btn" data-filter="ai">AI & Data</button>
+            <button class="filter-btn" data-filter="cybersecurity">
+              Cybersecurity
+            </button>
+            <button class="filter-btn" data-filter="saas">
+              Enterprise Apps
+            </button>
+          </div>
+
+          <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search technology or industry..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-grid reveal" id="projectsGrid">
+        <div
+          class="project-card"
+          data-category="ai"
+          data-tags="AI, ML, healthcare, python, tensorflow"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=800&auto=format&fit=crop"
+              alt="Analytics Dashboard"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Predictive Health Analytics',
+                  img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1200&auto=format&fit=crop',
+                  desc: 'Developed an AI-powered analytics dashboard for a major healthcare provider. The system predicts patient inflow using historical data and optimizes staff scheduling and bed allocation in real-time.',
+                  client: 'Major Healthcare Provider',
+                  stack: 'Python, TensorFlow, React, Tableau',
+                  features: [
+                    {
+                      title: 'AI Prediction',
+                      text: '95% accuracy in patient load forecasting.',
+                    },
+                    {
+                      title: 'Real-time Dashboard',
+                      text: 'Live updates for hospital administrators.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">AI / ML</span>
+              <span class="tag">Healthcare</span>
+            </div>
+            <h3>Predictive Health Analytics</h3>
+            <p>
+              An AI-powered dashboard for hospitals to predict patient flow and
+              optimize resource allocation.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-building"></i> Major Healthcare
+                Provider</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="cybersecurity"
+          data-tags="cybersecurity, security, banking, zero trust"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D"
+              alt="Cyber Security"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Zero Trust Architecture',
+                  img: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D',
+                  desc: 'Implemented a comprehensive Zero Trust security model for a regional bank. This included identity access management, micro-segmentation, and continuous monitoring of all network traffic.',
+                  client: 'Regional Banking Group',
+                  stack: 'Palo Alto Networks, Splunk, Okta',
+                  features: [
+                    {
+                      title: 'Identity First',
+                      text: 'Strict verification for every user and device.',
+                    },
+                    {
+                      title: 'Micro-segmentation',
+                      text: 'Network segregated to prevent lateral movement.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Banking</span>
+            </div>
+            <h3>Zero Trust Architecture</h3>
+            <p>
+              Implementation of a comprehensive Zero Trust security model for a
+              regional bank's digital infrastructure.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-shield-halved"></i> FinTech Corp</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="saas"
+          data-tags="saas, enterprise, cloud, workforce"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1661956602116-aa6865609028?q=80&w=800&auto=format&fit=crop"
+              alt="SaaS Platform"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Workforce Management SaaS',
+                  img: 'https://images.unsplash.com/photo-1661956602116-aa6865609028?q=80&w=1200&auto=format&fit=crop',
+                  desc: 'Built a scalable cloud-native SaaS application for managing remote workforce, attendance, and payroll. The platform supports over 500,000 active users globally.',
+                  client: 'Global HR Firm',
+                  stack: 'React.js, Node.js, AWS Lambda, MongoDB',
+                  features: [
+                    {
+                      title: 'Scalability',
+                      text: 'Auto-scaling architecture handles high traffic spikes.',
+                    },
+                    {
+                      title: 'Mobile App',
+                      text: 'Companion mobile app for employees.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">SaaS</span>
+              <span class="tag">Enterprise</span>
+            </div>
+            <h3>Workforce Management SaaS</h3>
+            <p>
+              A scalable cloud-native application for managing remote workforce,
+              attendance, and payroll.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-users"></i> Global HR Firm</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="cloud"
+          data-tags="cloud, aws, retail, scale, devops"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
+              alt="Cloud Infrastructure"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'E-commerce Cloud Scale-up',
+                  img: 'https://www.shutterstock.com/shutterstock/videos/3715881587/thumb/12.jpg?ip=x480',
+                  desc: 'Designed and deployed an auto-scaling AWS infrastructure for a retail giant to handle 50k+ concurrent users during peak sales events like Black Friday.',
+                  client: 'Retail King',
+                  stack: 'AWS EC2, RDS, CloudFront, Terraform',
+                  features: [
+                    {
+                      title: 'High Availability',
+                      text: 'Multi-AZ deployment for 99.99% uptime.',
+                    },
+                    {
+                      title: 'Cost Optimization',
+                      text: 'Spot instances reduced compute costs by 30%.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">Cloud</span>
+              <span class="tag">Retail</span>
+            </div>
+            <h3>E-commerce Scale-up</h3>
+            <p>
+              Auto-scaling AWS infrastructure for a retail giant handling 50k+
+              concurrent users during peak sales.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-cart-shopping"></i> Retail King</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="ai"
+          data-tags="iot, logistics, ai, predictive"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop"
+              alt="Supply Chain"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Smart Supply Chain',
+                  img: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop',
+                  desc: 'A real-time IoT solution tracking shipments and optimizing routes for a global logistics network. Uses GPS and sensor data to monitor cargo condition.',
+                  client: 'Logistics Co.',
+                  stack: 'IoT, Azure IoT Hub, Angular',
+                  features: [
+                    {
+                      title: 'Real-time Tracking',
+                      text: 'Live map view of all active shipments.',
+                    },
+                    {
+                      title: 'Predictive ETAs',
+                      text: 'ML algorithms predict arrival times.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">IoT</span>
+              <span class="tag">Logistics</span>
+            </div>
+            <h3>Smart Supply Chain</h3>
+            <p>
+              Real-time IoT solution tracking shipments and optimizing routes
+              for a global logistics network.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-truck-fast"></i> Logistics Co.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="saas"
+          data-tags="mobile, app, edtech, education"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop"
+              alt="EdTech App"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Learning Experience Platform',
+                  img: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop',
+                  desc: 'Interactive mobile learning application with gamification and personalized AI tutors for university students.',
+                  client: 'EduFuture',
+                  stack: 'Flutter, Firebase, OpenAI API',
+                  features: [
+                    {
+                      title: 'Gamification',
+                      text: 'Points, badges, and leaderboards to engagement.',
+                    },
+                    {
+                      title: 'Personalized Learning',
+                      text: 'AI adapts content to student pace.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">Mobile</span>
+              <span class="tag">EdTech</span>
+            </div>
+            <h3>Learning Experience Platform</h3>
+            <p>
+              Interactive mobile learning application with gamification and
+              personalized AI tutors.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-graduation-cap"></i> EduFuture</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="ai"
+          data-tags="ai, nlp, sentiment analysis, customer service"
+        >
+          <div class="project-image">
+            <img
+              src="https://media.istockphoto.com/id/1790814384/photo/natural-language-processing.jpg?s=612x612&w=0&k=20&c=ra9ZbtRvF7IgMm_JQc4Fqi_4M5bsI532BUdu_Kr8xJA="
+              alt="AI Sentiment"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Customer Sentiment Analyzer',
+                  img: 'https://media.istockphoto.com/id/1790814384/photo/natural-language-processing.jpg?s=612x612&w=0&k=20&c=ra9ZbtRvF7IgMm_JQc4Fqi_4M5bsI532BUdu_Kr8xJA=',
+                  desc: 'A real-time sentiment analysis tool for customer support tickets, enabling automated prioritization and routing of urgent issues.',
+                  client: 'Global Retailer',
+                  stack: 'Python, NLTK, React, AWS Lambda',
+                  features: [
+                    {
+                      title: 'Real-time Processing',
+                      text: 'analyzes 1000+ tickets per minute.',
+                    },
+                    {
+                      title: 'Smart Routing',
+                      text: 'Automatically assigns agents based on emotion.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">AI</span>
+              <span class="tag">NLP</span>
+            </div>
+            <h3>Customer Sentiment Analyzer</h3>
+            <p>
+              Real-time sentiment analysis tool to prioritize and route customer
+              support enquiries.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-comments"></i> Global Retailer</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="cloud"
+          data-tags="cloud, migration, hybrid, insurance"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop"
+              alt="Cloud Migration"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Hybrid Cloud Migration',
+                  img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+                  desc: 'Seamless migration of legacy insurance claims systems to a secure hybrid cloud environment, ensuring compliance and scalability.',
+                  client: 'InsureTech Corp',
+                  stack: 'Azure, Docker, Kubernetes',
+                  features: [
+                    {
+                      title: 'Compliance',
+                      text: 'HIPAA and GDPR compliant infrastructure.',
+                    },
+                    {
+                      title: 'Scalability',
+                      text: 'Handles 500% traffic spikes during claim seasons.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">Cloud</span>
+              <span class="tag">Insurance</span>
+            </div>
+            <h3>Hybrid Cloud Migration</h3>
+            <p>
+              Secure migration of legacy claims systems to a scalable hybrid
+              cloud infrastructure.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-cloud"></i> InsureTech Corp</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="cybersecurity"
+          data-tags="cybersecurity, biometric, auth, finance"
+        >
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Biometric Security"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'Biometric Auth System',
+                  img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                  desc: 'Advanced biometric authentication system using facial recognition and fingerprint scanning for high-security financial access.',
+                  client: 'SecureBank Ltd',
+                  stack: 'Python, OpenCV, Java, Secure Enclave',
+                  features: [
+                    {
+                      title: 'Multi-Factor',
+                      text: 'Combines biometrics with hardware tokens.',
+                    },
+                    {
+                      title: 'Fraud Detection',
+                      text: 'AI detects spoofing attempts in real-time.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Finance</span>
+            </div>
+            <h3>Biometric Auth System</h3>
+            <p>
+              Next-gen biometric authentication for securing high-value
+              financial transactions.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-lock"></i> SecureBank Ltd</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-category="saas"
+          data-tags="saas, erp, enterprise, manufacturing"
+        >
+          <div class="project-image">
+            <img
+              src="https://media.istockphoto.com/id/2207973347/photo/saas-cloud-computing-technology-concept.jpg?s=2048x2048&w=is&k=20&c=Hs9cp13VTWhTaVp1j39Lxd9FdzNzoEsXDftbmsFhVjs="
+              alt="ERP Dashboard"
+            />
+            <div
+              class="project-overlay"
+              onclick="
+                openModal({
+                  title: 'ERP Modernization',
+                  img: 'https://media.istockphoto.com/id/2207973347/photo/saas-cloud-computing-technology-concept.jpg?s=2048x2048&w=is&k=20&c=Hs9cp13VTWhTaVp1j39Lxd9FdzNzoEsXDftbmsFhVjs=',
+                  desc: 'Modern web-based ERP platform replacing legacy desktop software for a manufacturing giant, creating a unified data ecosystem.',
+                  client: 'Mega Mfg',
+                  stack: 'Angular, .NET Core, SQL Server',
+                  features: [
+                    {
+                      title: 'Unified Data',
+                      text: 'Integrates inventory, sales, and HR data.',
+                    },
+                    {
+                      title: 'Mobile Access',
+                      text: 'Factory floor access via tablets.',
+                    },
+                  ],
+                })
+              "
+            >
+              <span class="view-btn">View Details</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-tags">
+              <span class="tag">SaaS</span>
+              <span class="tag">Manufacturing</span>
+            </div>
+            <h3>ERP Modernization</h3>
+            <p>
+              Modern web-based ERP platform unifying inventory, sales, and HR
+              for manufacturing.
+            </p>
+            <div class="project-footer">
+              <span class="client-info"
+                ><i class="fa-solid fa-industry"></i> Mega Mfg</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section reveal">
+        <div class="container" style="max-width: 800px">
+          <h2>Ready to start your next project?</h2>
+          <p
+            style="color: var(--muted); margin-bottom: 30px; font-size: 1.1rem"
+          >
+            We help ambitious organizations navigate their digital journey with
+            confidence.
+          </p>
+          <a href="contact.html" class="btn-primary">Schedule a Consultation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="projectModal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">
+          <i class="fa-solid fa-times"></i>
+        </button>
+        <img src="" alt="Project Title" class="modal-header-img" id="mImg" />
+        <div class="modal-body">
+          <h2 class="modal-title" id="mTitle">Project Title</h2>
+          <div class="modal-meta" id="mMeta"></div>
+          <p class="modal-desc" id="mDesc">Project description goes here.</p>
+          <div class="modal-features" id="mFeatures"></div>
+          <a href="contact.html" class="btn-primary"
+            >Enquire About Similar Solutions</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <a href="index.html" class="logo" style="color: white">
+              Fusion5 <span>Technologies</span>
+            </a>
+            <p>
+              Empowering enterprises with next-generation technology solutions.
+              From cloud infrastructure to cognitive computing, we build the
+              future.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Services</h4>
+            <a href="services/ai.html">Artificial Intelligence</a>
+            <a href="services/cloud.html">Cloud Solutions</a>
+            <a href="services/data-analytics.html">Data Analytics</a>
+            <a href="services/cyber-security.html">Cyber Security</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="projects.html">Projects</a>
+            <a href="careers.html">Careers</a>
+            <a href="contact.html">Contact</a>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Contact Us</h4>
+            <a href="mailto:hrmanager@fusion5-tech.com">
+              <i
+                class="fa-solid fa-envelope"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              hrmanager@fusion5-tech.com
+            </a>
+            <a href="tel:+91-9603985175">
+              <i
+                class="fa-solid fa-phone"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              +91-9603985175
+            </a>
+            <p>
+              <i
+                class="fa-solid fa-location-dot"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              Madhapur, 100 ft road<br />Hyderabad, 500081
+            </p>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © 2025 Fusion5 Technologies Consulting. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --------------------------------------------------------------------------
+      // 1. Header/Mobile Nav Logic (MERGED FROM SOURCE)
+      // --------------------------------------------------------------------------
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.getElementById("nav");
+
+      const servicesToggle = document.getElementById("services-toggle");
+      const servicesMenu = document.getElementById("services-menu");
+      const servicesIcon = servicesToggle
+        ? servicesToggle.querySelector("i")
+        : null;
+
+      if (hamburger && nav) {
+        hamburger.addEventListener("click", () => {
+          nav.classList.toggle("active");
+          hamburger.innerHTML = nav.classList.contains("active")
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+      }
+
+      // Dropdown toggle logic for Mobile/Tablet Menu
+      if (servicesToggle && servicesMenu) {
+        servicesToggle.addEventListener("click", (e) => {
+          // Check if the hamburger menu is visible/active (screen width <= 992px)
+          if (window.innerWidth <= 992) {
+            e.preventDefault();
+            servicesMenu.classList.toggle("show-mobile");
+
+            if (servicesIcon) {
+              if (servicesMenu.classList.contains("show-mobile")) {
+                servicesIcon.style.transform = "rotate(180deg)";
+              } else {
+                servicesIcon.style.transform = "rotate(0deg)";
+              }
+            }
+          }
+        });
+      }
+
+      // --------------------------------------------------------------------------
+      // 2. Projects Page Logic (Scroll Animation)
+      // --------------------------------------------------------------------------
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 100;
+
+        revealElements.forEach((reveal) => {
+          const elementTop = reveal.getBoundingClientRect().top;
+          if (elementTop < windowHeight - elementVisible) {
+            reveal.classList.add("active");
+          }
+        });
+      };
+      window.addEventListener("scroll", revealOnScroll);
+      revealOnScroll(); // Trigger once on load
+
+      // --------------------------------------------------------------------------
+      // 3. Modal Logic
+      // --------------------------------------------------------------------------
+      const modal = document.getElementById("projectModal");
+
+      function openModal(data) {
+        document.getElementById("mImg").src = data.img;
+        document.getElementById("mTitle").textContent = data.title;
+        document.getElementById("mDesc").textContent = data.desc;
+
+        const metaDiv = document.getElementById("mMeta");
+        metaDiv.innerHTML = `
+          <span><i class="fa-solid fa-building"></i> ${data.client}</span>
+          <span><i class="fa-solid fa-code"></i> ${data.stack}</span>
+      `;
+
+        const featDiv = document.getElementById("mFeatures");
+        featDiv.innerHTML = "";
+        data.features.forEach((f) => {
+          featDiv.innerHTML += `
+             <div class="mf-item">
+               <h4><i class="fa-solid fa-check-circle" style="color: var(--primary); margin-right: 8px;"></i>${f.title}</h4>
+               <p>${f.text}</p>
+             </div>
+          `;
+        });
+
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // --------------------------------------------------------------------------
+      // 4. Filtering & Search Logic
+      // --------------------------------------------------------------------------
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+      const searchInput = document.getElementById("searchInput");
+
+      // Filter by Category
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Remove active class from all
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const category = btn.getAttribute("data-filter");
+          filterProjects(category, searchInput.value.toLowerCase());
+        });
+      });
+
+      // Filter by Search
+      searchInput.addEventListener("input", (e) => {
+        const searchValue = e.target.value.toLowerCase();
+        const activeCategoryVal = document
+          .querySelector(".filter-btn.active")
+          .getAttribute("data-filter");
+        filterProjects(activeCategoryVal, searchValue);
+      });
+
+      function filterProjects(category, searchStr) {
+        projectCards.forEach((card) => {
+          const cardCategory = card.getAttribute("data-category");
+          const cardTags = card.getAttribute("data-tags").toLowerCase();
+          const title = card.querySelector("h3").textContent.toLowerCase();
+          const desc = card.querySelector("p").textContent.toLowerCase();
+
+          // 1. Check Category Match
+          const categoryMatch = category === "all" || cardCategory === category;
+
+          // 2. Check Search Match (in title, desc, or tags)
+          const searchMatch =
+            !searchStr ||
+            title.includes(searchStr) ||
+            desc.includes(searchStr) ||
+            cardTags.includes(searchStr);
+
+          // Show/Hide
+          if (categoryMatch && searchMatch) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

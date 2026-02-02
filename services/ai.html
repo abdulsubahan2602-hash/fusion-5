@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Artificial Intelligence Services | Fusion5 Technologies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link rel="icon" type="image/png" href="../assets/images/F5LOGO.jpeg" />
+
+    <style>
+      :root {
+        --primary: #ff8c1a;
+        --primary-dark: #e67300;
+        --secondary: #3b82f6;
+        --dark: #0f172a;
+        --darker: #020617;
+        --muted: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --soft: #f1f5f9;
+        --border: #e2e8f0;
+        --container: 1200px;
+        --font-family: "Inter", sans-serif;
+        --gradient: linear-gradient(135deg, #ff8c1a, #ff5e00);
+        --font-outfit: "Outfit", sans-serif;
+        --font-inter: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--dark);
+        line-height: 1.65;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+
+      .container {
+        max-width: var(--container) !important;
+        margin: auto;
+        padding: 0 24px;
+        width: 100%;
+      }
+
+      /* Header Styles */
+      .header {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--dark);
+        font-family: "Outfit", sans-serif;
+        text-decoration: none;
+        line-height: 1.2;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        font-weight: 500;
+        color: var(--dark);
+        border-radius: 8px;
+        transition: 0.3s;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .nav-link:hover {
+        color: var(--primary);
+        background: rgba(255, 140, 26, 0.05);
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      /* Hover only on Desktop (above 992px) */
+      @media (min-width: 993px) {
+        .nav-dropdown:hover .dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        width: 260px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.25s ease;
+        z-index: 1001;
+      }
+      .dropdown-item {
+        display: block;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        color: var(--dark);
+      }
+      .dropdown-item:hover {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      .btn-header {
+        background: var(--dark);
+        color: white;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-left: 16px;
+      }
+      .btn-header:hover {
+        background: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(255, 140, 26, 0.3);
+        color: white;
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--dark);
+      }
+
+      /* Header Responsive */
+      @media (max-width: 1024px) {
+        .header-inner {
+          padding: 0 32px;
+        }
+      }
+
+      /* Mobile Menu Styles (Active below 992px) */
+      @media (max-width: 992px) {
+        .hamburger {
+          display: block;
+        }
+        .nav {
+          display: none;
+        }
+        .nav.active {
+          display: flex;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: white;
+          padding: 20px;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          align-items: flex-start;
+          z-index: 999;
+          border-bottom: 1px solid var(--border);
+          max-height: calc(100vh - 80px);
+          overflow-y: auto;
+        }
+        .nav.active .nav-link {
+          width: 100%;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--soft);
+          border-radius: 0;
+        }
+        .nav.active .nav-dropdown {
+          width: 100%;
+        }
+        .nav.active .dropdown-menu {
+          position: static;
+          width: 100%;
+          transform: none;
+          box-shadow: none;
+          border: none;
+          padding-left: 20px;
+          display: none;
+          opacity: 1;
+          visibility: visible;
+          background: var(--soft);
+          margin-top: 5px;
+          margin-bottom: 5px;
+        }
+        .nav.active .dropdown-menu.show-mobile {
+          display: block;
+        }
+        .nav.active .btn-header {
+          display: block;
+          background: transparent;
+          color: var(--dark);
+          padding: 12px 0;
+          border-radius: 0;
+          margin: 0;
+          width: 100%;
+          text-align: left;
+          box-shadow: none;
+          font-weight: 500;
+          border-bottom: 1px solid var(--soft);
+          font-size: 16px;
+        }
+        .nav.active .btn-header:hover {
+          color: var(--primary);
+          background: rgba(255, 140, 26, 0.05);
+          transform: none;
+        }
+        .logo {
+          font-size: 20px;
+          gap: 8px;
+        }
+      }
+
+      /* Footer Styles */
+      .footer {
+        background: var(--darker);
+        color: white;
+        padding: 80px 0 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-family: "Outfit", sans-serif;
+        margin-top: auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+      .footer-info p {
+        color: #94a3b8;
+        margin: 20px 0;
+        max-width: 300px;
+        line-height: 1.6;
+      }
+      .footer h4 {
+        color: white;
+        font-size: 1.1rem;
+        margin-bottom: 24px;
+        font-weight: 600;
+      }
+      .footer-links a {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 12px;
+        transition: 0.2s;
+        font-family: "Inter", sans-serif;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: 0.3s;
+      }
+      .social-btn:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #64748b;
+        font-size: 0.9rem;
+        font-family: "Inter", sans-serif;
+      }
+      .hide-on-mobile {
+        display: block;
+      }
+
+      /* Tablet View (768px to 1024px) */
+      @media (max-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 50px 30px;
+        }
+        .hide-on-mobile {
+          display: block !important;
+        }
+      }
+
+      /* Mobile View (Below 768px) */
+      @media (max-width: 767px) {
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hide-on-mobile {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 18px;
+        }
+        .container {
+          padding: 0 16px;
+        }
+      }
+    </style>
+
+    <style>
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-outfit);
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      /* 3. HERO & VIDEO BACKGROUND */
+      .hero {
+        position: relative;
+        min-height: 95vh;
+        display: flex;
+        align-items: center;
+        background: var(--darker);
+        overflow: hidden;
+        padding: 120px 0;
+      }
+
+      @keyframes cinematicZoom {
+        0% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1.15);
+        }
+      }
+
+      .hero-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        z-index: 0;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        opacity: 0.9;
+        animation: cinematicZoom 20s ease-out forwards;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 1;
+        background: linear-gradient(
+          to right,
+          rgba(2, 6, 23, 0.1) 0%,
+          rgba(2, 6, 23, 0.1) 50%,
+          rgba(2, 6, 23, 0.1) 100%
+        );
+        z-index: 2;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        color: white;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: rgba(255, 140, 26, 0.1);
+        color: var(--primary);
+        border: 1px solid rgba(255, 140, 26, 0.4);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 24px;
+        backdrop-filter: blur(8px);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        line-height: 1.1;
+        margin-bottom: 24px;
+        color: #ffffff;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        color: #e2e8f0;
+        margin-bottom: 40px;
+        max-width: 600px;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 32px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        border: none;
+        box-shadow: 0 10px 25px rgba(255, 140, 26, 0.4);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(255, 140, 26, 0.5);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+      }
+
+      .btn-outline:hover {
+        background: white;
+        color: var(--dark);
+        border-color: white;
+      }
+
+      /* 4. SECTIONS & UNIFIED CARDS */
+      section {
+        padding: 100px 0;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 60px;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+      }
+
+      .section-header p {
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+
+      /* Unified Card Style */
+      .unified-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        /* Preserve 3D context for tilt effect */
+        transform-style: preserve-3d;
+        perspective: 1000px;
+      }
+
+      .unified-card:hover {
+        /* Standard hover fallback */
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        border-color: var(--primary);
+      }
+
+      /* Special override for the Realistic Tilt Cards in Features section */
+      .features .unified-card {
+        transition:
+          transform 0.1s ease-out,
+          box-shadow 0.3s ease; /* Faster transform for tilt */
+      }
+
+      .features .unified-card:hover {
+        transform: none; /* Let JS handle the tilt transform */
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.12),
+          0 0 0 1px rgba(255, 140, 26, 0.1);
+      }
+
+      .unified-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--gradient);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: 0.4s;
+      }
+
+      .unified-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .card-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 140, 26, 0.1);
+        color: var(--primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 24px;
+        /* Prevent flattening in 3D space */
+        transform: translateZ(20px);
+      }
+
+      .unified-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+        transform: translateZ(10px);
+      }
+
+      .unified-card p {
+        color: var(--muted);
+        margin-bottom: 24px;
+        flex-grow: 1;
+        transform: translateZ(5px);
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--primary);
+        margin-bottom: 16px;
+      }
+
+      .service-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--dark);
+        margin-bottom: 12px;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .service-list li i {
+        color: var(--primary);
+        font-size: 0.9rem;
+      }
+
+      .bg-white {
+        background: var(--white);
+      }
+      .bg-soft {
+        background: var(--soft);
+      }
+
+      /* 5. PROCESS (Updated Background to match Reference) */
+      .process {
+        background: var(--darker);
+        color: white;
+      }
+
+      .process .section-header h2 {
+        color: white;
+      }
+      .process .section-header p {
+        color: #94a3b8;
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        position: relative;
+        margin-top: 60px;
+      }
+
+      .process-grid::before {
+        content: "";
+        position: absolute;
+        top: 40px;
+        left: 50px;
+        right: 50px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+      }
+
+      .process-step {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .process-step.slide-active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .step-num {
+        width: 80px;
+        height: 80px;
+        background: var(--dark);
+        border: 2px solid var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 0 auto 24px;
+        /* Updated box shadow to match new BG */
+        box-shadow: 0 0 0 8px #081028;
+        transition: 0.3s;
+      }
+
+      .process-step:hover .step-num {
+        background: var(--primary);
+        color: white;
+        box-shadow:
+          0 0 0 8px #081028,
+          0 0 30px var(--primary);
+      }
+
+      .process-step h4 {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+        color: white;
+      }
+
+      .process-step p {
+        color: #94a3b8;
+        font-size: 0.95rem;
+      }
+
+      /* 6. TECH STACK & CTA */
+      .tech-stack {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 80px 0;
+      }
+
+      .tech-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+        margin-top: 40px;
+      }
+
+      .tech-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 32px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        font-weight: 600;
+        color: var(--muted);
+        transition: 0.3s;
+      }
+
+      .tech-item:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: white;
+        transform: translateY(-3px);
+      }
+
+      .cta-section {
+        background: var(--gradient);
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        top: -100px;
+        left: -100px;
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: auto;
+      }
+
+      .cta-content h2 {
+        font-size: 3rem;
+        color: white;
+        margin-bottom: 24px;
+      }
+
+      .cta-content p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 40px;
+      }
+
+      .btn-white {
+        background: white;
+        color: var(--primary);
+        padding: 16px 44px;
+        border-radius: 999px;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      .btn-white:hover {
+        background: var(--dark);
+        color: white;
+      }
+
+      /* 8. ANIMATION CLASSES */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* New Pop-in Animation for Why Choose Section */
+      .pop-in {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .pop-in.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* 9. CONTENT RESPONSIVE MEDIA QUERIES */
+      @media (max-width: 1024px) {
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process-grid::before {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .process-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 80px 0;
+          min-height: auto;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+        .process-step {
+          display: flex;
+          text-align: left;
+          gap: 20px;
+          align-items: flex-start;
+          transform: translateX(30px);
+        }
+        .step-num {
+          margin: 0;
+          flex-shrink: 0;
+          width: 60px;
+          height: 60px;
+          font-size: 20px;
+          box-shadow: 0 0 0 5px #081028;
+        }
+        .process-step:hover .step-num {
+          box-shadow:
+            0 0 0 5px #081028,
+            0 0 20px var(--primary);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .process-step {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .step-num {
+          margin-bottom: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo">
+          Fusion5 <span>Technologies</span>
+        </a>
+
+        <nav class="nav" id="nav">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="../about.html" class="nav-link">About</a>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-link" id="services-toggle"
+              >Services
+              <i
+                class="fa-solid fa-chevron-down"
+                style="font-size: 0.7em; margin-left: 4px; transition: 0.3s"
+              ></i
+            ></a>
+            <div class="dropdown-menu" id="services-menu">
+              <a href="ai.html" class="dropdown-item"
+                >Artificial Intelligence</a
+              >
+              <a href="cloud.html" class="dropdown-item">Cloud Computing</a>
+              <a href="data-analytics.html" class="dropdown-item"
+                >Data Analytics</a
+              >
+              <a href="cyber-security.html" class="dropdown-item"
+                >Cyber Security</a
+              >
+            </div>
+          </div>
+          <a href="../projects.html" class="nav-link">Projects</a>
+          <a href="../careers.html" class="nav-link">Careers</a>
+          <a href="../contact.html" class="btn-header">Let's Talk</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+        class="hero-video"
+      >
+        <source src="/assets/images/AI.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <span class="hero-badge reveal">AI & Machine Learning</span>
+        <h1 class="reveal">
+          Transforming Business with <br />Intelligent Solutions
+        </h1>
+        <p class="reveal">
+          Accelerate innovation, automate complex workflows, and unlock
+          data-driven insights with our enterprise-grade Artificial Intelligence
+          services.
+        </p>
+        <div class="hero-btns reveal">
+          <a href="#contact" class="btn btn-primary"
+            >Start Your Transformation</a
+          >
+          <a href="#services" class="btn btn-outline">Explore Capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features bg-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Why Choose FusionTech AI?</h2>
+          <p>
+            We combine cutting-edge research with practical industry application
+            to deliver results that matter.
+          </p>
+        </div>
+
+        <div class="grid-3" id="tilt-container">
+          <div class="unified-card pop-in" data-tilt>
+            <div class="card-icon">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>Custom Models</h3>
+            <p>
+              We don't just use wrapper APIs. We fine-tune and train custom
+              models tailored specifically to your unique data and domain
+              requirements.
+            </p>
+          </div>
+
+          <div
+            class="unified-card pop-in"
+            data-tilt
+            style="transition-delay: 0.1s"
+          >
+            <div class="card-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Enterprise Security</h3>
+            <p>
+              Deploy AI with confidence. Our solutions adhere to strict data
+              privacy standards, ensuring your sensitive information never
+              leaves your control.
+            </p>
+          </div>
+
+          <div
+            class="unified-card pop-in"
+            data-tilt
+            style="transition-delay: 0.2s"
+          >
+            <div class="card-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Measurable ROI</h3>
+            <p>
+              We focus on impact. Every project starts with a clear business
+              case and defined metrics to ensure tangible value delivery from
+              day one.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section bg-soft" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Our AI Capabilities</h2>
+          <p>
+            End-to-end intelligence services designed for the modern enterprise.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="unified-card reveal">
+            <span class="tag">Strategy & Consulting</span>
+            <h3>AI Advisory</h3>
+            <p>
+              Navigate the complex AI landscape with expert guidance on
+              adoption, governance, and roadmap planning.
+            </p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-check"></i> Readiness Assessment</li>
+              <li><i class="fa-solid fa-check"></i> Make vs. Buy Strategy</li>
+              <li><i class="fa-solid fa-check"></i> Ethical AI Frameworks</li>
+            </ul>
+          </div>
+
+          <div class="unified-card reveal">
+            <span class="tag">Generative AI</span>
+            <h3>LLM Integration</h3>
+            <p>
+              Harness the power of Large Language Models to automate support,
+              content generation, and knowledge retrieval.
+            </p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-check"></i> RAG Implementation</li>
+              <li><i class="fa-solid fa-check"></i> Custom Chatbots</li>
+              <li><i class="fa-solid fa-check"></i> Auto-Summarization</li>
+            </ul>
+          </div>
+
+          <div class="unified-card reveal">
+            <span class="tag">Automation</span>
+            <h3>Intelligent Agents</h3>
+            <p>
+              Build autonomous agents that can plan, execute, and collaborate to
+              handle complex multi-step workflows.
+            </p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-check"></i> Workflow Automation</li>
+              <li>
+                <i class="fa-solid fa-check"></i> Robotic Process Automation
+              </li>
+              <li>
+                <i class="fa-solid fa-check"></i> Decision Support Systems
+              </li>
+            </ul>
+          </div>
+
+          <div class="unified-card reveal">
+            <span class="tag">Computer Vision</span>
+            <h3>Vision Systems</h3>
+            <p>
+              Enable your applications to see and understand the world through
+              advanced image and video analysis.
+            </p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-check"></i> Quality Control</li>
+              <li><i class="fa-solid fa-check"></i> Facial Recognition</li>
+              <li><i class="fa-solid fa-check"></i> Object Detection</li>
+            </ul>
+          </div>
+
+          <div class="unified-card reveal">
+            <span class="tag">Data Science</span>
+            <h3>Predictive Analytics</h3>
+            <p>
+              Turn historical data into future insights. Forecast trends,
+              customer behavior, and market shifts with precision.
+            </p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-check"></i> Churn Prediction</li>
+              <li><i class="fa-solid fa-check"></i> Demand Forecasting</li>
+              <li><i class="fa-solid fa-check"></i> Risk Modeling</li>
+            </ul>
+          </div>
+
+          <div class="unified-card reveal">
+            <span class="tag">Operations</span>
+            <h3>MLOps & Engineering</h3>
+            <p>
+              Scale your AI from notebook to production with robust pipelines,
+              monitoring, and infrastructure management.
+            </p>
+            <ul class="service-list">
+              <li><i class="fa-solid fa-check"></i> Model Deployment</li>
+              <li><i class="fa-solid fa-check"></i> Continuous Training</li>
+              <li><i class="fa-solid fa-check"></i> Performance Monitoring</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>How We Deliver</h2>
+          <p>
+            A proven methodology ensuring rapid time-to-value and scalable
+            results.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <div>
+              <h4>Discovery</h4>
+              <p>
+                We analyze your business goals, assess data readiness, and
+                identify high-impact use cases.
+              </p>
+            </div>
+          </div>
+          <div class="process-step" style="transition-delay: 0.2s">
+            <div class="step-num">02</div>
+            <div>
+              <h4>Prototyping</h4>
+              <p>
+                Rapid PoCs to validate assumptions and demonstrate feasibility
+                before full-scale investment.
+              </p>
+            </div>
+          </div>
+          <div class="process-step" style="transition-delay: 0.4s">
+            <div class="step-num">03</div>
+            <div>
+              <h4>Development</h4>
+              <p>
+                Agile engineering of robust models and applications, integrating
+                seamlessly with your existing stack.
+              </p>
+            </div>
+          </div>
+          <div class="process-step" style="transition-delay: 0.6s">
+            <div class="step-num">04</div>
+            <div>
+              <h4>Scale & Ops</h4>
+              <p>
+                Production deployment with ongoing monitoring, optimization, and
+                refined model governance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Powered By Best-in-Class Tech</h2>
+        </div>
+        <div class="tech-grid reveal">
+          <div class="tech-item">
+            <i class="fa-brands fa-python"></i> Python
+          </div>
+          <div class="tech-item">
+            <i class="fa-brands fa-microsoft"></i> Azure AI
+          </div>
+          <div class="tech-item">
+            <i class="fa-brands fa-aws"></i> AWS SageMaker
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-microchip"></i> TensorFlow
+          </div>
+          <div class="tech-item"><i class="fa-solid fa-fire"></i> PyTorch</div>
+          <div class="tech-item">
+            <i class="fa-brands fa-google"></i> Google Cloud AI
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-robot"></i> OpenAI API
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container cta-content">
+        <h2 class="reveal">Ready to Future-Proof Your Business?</h2>
+        <p class="reveal">
+          Book a free discovery call with our AI specialists and find out how we
+          can solve your toughest challenges.
+        </p>
+        <div class="reveal">
+          <a href="../contact.html" class="btn btn-white">Book Consultation</a>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <a href="../index.html" class="logo" style="color: white">
+              Fusion5 <span>Technologies</span>
+            </a>
+            <p>
+              Empowering enterprises with next-generation technology solutions.
+              From cloud infrastructure to cognitive computing, we build the
+              future.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a href="#" class="social-btn"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Services</h4>
+            <a href="ai.html">Artificial Intelligence</a>
+            <a href="cloud.html">Cloud Solutions</a>
+            <a href="data-analytics.html">Data Analytics</a>
+            <a href="cyber-security.html">Cyber Security</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="../about.html">About Us</a>
+            <a href="../projects.html">Projects</a>
+            <a href="../careers.html">Careers</a>
+            <a href="../contact.html">Contact</a>
+          </div>
+
+          <div class="footer-links hide-on-mobile">
+            <h4>Contact Us</h4>
+            <a href="mailto:hrmanager@fusion5-tech.com">
+              <i
+                class="fa-solid fa-envelope"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              hrmanager@fusion5-tech.com
+            </a>
+            <a href="tel:+91-9603985175">
+              <i
+                class="fa-solid fa-phone"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              +91-9603985175
+            </a>
+            <p>
+              <i
+                class="fa-solid fa-location-dot"
+                style="margin-right: 8px; color: var(--primary)"
+              ></i>
+              Madhapur, 100 ft road<br />Hyderabad, 500081
+            </p>
+          </div>
+        </div>
+
+        <div class="copyright">
+          © 2025 Fusion5 Technologies Consulting. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 1. HAMBURGER & DROPDOWN LOGIC
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.getElementById("nav");
+
+      const servicesToggle = document.getElementById("services-toggle");
+      const servicesMenu = document.getElementById("services-menu");
+      const servicesIcon = servicesToggle
+        ? servicesToggle.querySelector("i")
+        : null;
+
+      if (hamburger && nav) {
+        hamburger.addEventListener("click", () => {
+          nav.classList.toggle("active");
+          hamburger.innerHTML = nav.classList.contains("active")
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+        });
+      }
+
+      // Dropdown toggle logic for Mobile/Tablet Menu
+      if (servicesToggle && servicesMenu) {
+        servicesToggle.addEventListener("click", (e) => {
+          // Check if the hamburger menu is visible/active (screen width <= 992px)
+          if (window.innerWidth <= 992) {
+            e.preventDefault();
+            servicesMenu.classList.toggle("show-mobile");
+
+            if (servicesIcon) {
+              if (servicesMenu.classList.contains("show-mobile")) {
+                servicesIcon.style.transform = "rotate(180deg)";
+              } else {
+                servicesIcon.style.transform = "rotate(0deg)";
+              }
+            }
+          }
+        });
+      }
+
+      // 2. SCROLL ANIMATION LOGIC (Standard Reveal)
+      const revealElements = document.querySelectorAll(".reveal, .pop-in");
+      const slideElements = document.querySelectorAll(".process-step");
+
+      const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 100;
+
+        // Standard Reveal & Pop-in
+        revealElements.forEach((reveal) => {
+          const elementTop = reveal.getBoundingClientRect().top;
+          if (elementTop < windowHeight - elementVisible) {
+            reveal.classList.add("active");
+          }
+        });
+
+        // Special Slide Animation for Process Steps
+        slideElements.forEach((slide) => {
+          const elementTop = slide.getBoundingClientRect().top;
+          if (elementTop < windowHeight - elementVisible) {
+            slide.classList.add("slide-active");
+          }
+        });
+      };
+
+      window.addEventListener("scroll", revealOnScroll);
+      revealOnScroll();
+
+      // 3. NEW: REALISTIC 3D TILT ANIMATION FOR "WHY CHOOSE" SECTION
+      // This script adds a realistic 3D hover effect to elements with the 'data-tilt' attribute
+      document.querySelectorAll("[data-tilt]").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          // Only active on desktop (width > 992px)
+          if (window.innerWidth > 992) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Calculate rotation based on mouse position relative to center
+            // Multipliers determine the intensity of the tilt
+            const rotateX = ((y - centerY) / centerY) * -5; // Max 5deg tilt
+            const rotateY = ((x - centerX) / centerX) * 5; // Max 5deg tilt
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+          }
+        });
+
+        card.addEventListener("mouseleave", () => {
+          // Reset position when mouse leaves
+          card.style.transform = "perspective(1000px) rotateX(0) rotateY(0)";
+        });
+      });
+    </script>
+  </body>
+</html>
